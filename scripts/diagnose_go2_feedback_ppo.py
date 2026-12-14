@@ -61,9 +61,12 @@ def run(args):
     cfg.sim.device=args.device
     cfg.episode_length_s=60.
     cfg.scene.num_envs=8 if args.mode=="sample" else 6
+    print("[diagnosis] creating PhysX environment",flush=True)
     env=DiagnosticEnv(cfg)
+    print("[diagnosis] environment ready",flush=True)
     try:
         obs,_=env.reset(seed=args.seed)
+        print("[diagnosis] reset complete",flush=True)
         obs=obs["policy"]
         if args.mode=="paired":
             initial=env._state().clone()
@@ -188,6 +191,7 @@ if __name__=="__main__":
     parser.add_argument("--seed",type=int,default=37)
     AppLauncher.add_app_launcher_args(parser)
     args=parser.parse_args()
+    print("[diagnosis] starting Isaac Sim",flush=True)
     launcher=AppLauncher(args)
     passed=False
     try:
