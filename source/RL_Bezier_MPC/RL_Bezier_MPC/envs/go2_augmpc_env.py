@@ -1,13 +1,21 @@
 """Continuous high-level transitions with independent Go2 episode ownership."""
+import math
 import torch
 
 from .quadruped_mpc_env import QuadrupedMPCEnv
 from .go2_cycle import CycleClock, SETTLE, make_plan, swing_groups
-from .go2_feedback import EpisodeLedger, build_observation, dense_reward
+from .go2_feedback import EpisodeLedger, build_observation, dense_reward, timed_reward
 
 
 class Go2AugMPCEnv(QuadrupedMPCEnv):
     def __init__(self,cfg,render_mode=None,**kwargs):
+        if cfg.reward_mode not in ("legacy","timed") or (cfg.reward_mode=="timed" and not cfg.timed_task):
+            raise ValueError("Timed reward requires timed commands")
+        if cfg.timed_task:
+            times=cfg.completion_times_s
+            if (len(times)!=3 or not cfg.episode_length_s>times[0]>times[1]>times[2]>2
+                    or not all(math.isfinite(t) for t in times)):
+                raise ValueError("Require episode length > slow > medium > fast > 2 s")
         self.feedback_ready=False
         super().__init__(cfg,render_mode,**kwargs)
         self.mpc=self.tracking.controller.mpc
@@ -16,6 +24,7 @@ class Go2AugMPCEnv(QuadrupedMPCEnv):
         self.actions=torch.zeros(self.num_envs,4,device=self.device)
         self.previous_actions=torch.zeros_like(self.actions)
         self.commands=torch.zeros(self.num_envs,2,device=self.device)
+        self.target_time=torch.zeros(self.num_envs,device=self.device)
         self.mask=torch.ones(self.num_envs,4,device=self.device,dtype=torch.bool)
         self.anchors=self.mpc.model.contact_positions.expand(self.num_envs,-1,-1).clone()
         self.origins=self.anchors.clone()
@@ -55,6 +64,8 @@ class Go2AugMPCEnv(QuadrupedMPCEnv):
         return gait,action[1].item(),slot
 
     def set_commands(self,ids,target_x,speed):
+        if self.cfg.timed_task:
+            raise ValueError("Timed task commands are assigned at reset")
         ids=torch.as_tensor(ids,device=self.device,dtype=torch.long)
         target=torch.as_tensor(target_x,device=self.device,dtype=self.commands.dtype).detach().expand(len(ids))
         desired=torch.as_tensor(speed,device=self.device,dtype=self.commands.dtype).detach().expand(len(ids))
@@ -102,6 +113,11 @@ class Go2AugMPCEnv(QuadrupedMPCEnv):
         fraction=(ids%4).float()/3
         self.commands[ids,0]=self.cfg.target_min_m+fraction*(self.cfg.target_max_m-self.cfg.target_min_m)
         self.commands[ids,1]=torch.where(ids%2==0,.003,.006)
+        if self.cfg.timed_task:
+            slot=(ids+self.ledger.episode[ids])%3
+            self.target_time[ids]=torch.tensor(self.cfg.completion_times_s,device=self.device)[slot]
+            self.commands[ids,0]=.040
+            self.commands[ids,1]=.040/(self.target_time[ids]-2.)
         for row in ids.tolist():
             self.clocks[row]=self._new_clock()
             self.clocks[row].row_id=row
@@ -218,6 +234,8 @@ class Go2AugMPCEnv(QuadrupedMPCEnv):
         state=self._state()
         remaining=self.commands[:,0]-state[:,0]
         command=torch.stack((remaining/.1,self.commands[:,1]/.01),-1)
+        if self.cfg.timed_task:
+            command[:,1]=(self.target_time-self.ledger.decision*self.step_dt)/10.
         phases=[]
         for clock in self.clocks:
             index=min(max(clock.tick,0),len(clock.plan[0])-1)
@@ -245,6 +263,14 @@ class Go2AugMPCEnv(QuadrupedMPCEnv):
         progress=self.start_distance-distance
         reward=dense_reward(progress,state[:,19].float(),desired,self._pending_joint_efforts,
                             self.actions-self.previous_actions,self.failed,self.arrived,self.step_dt)
+        if self.cfg.timed_task:
+            elapsed=self.ledger.decision*self.step_dt
+            scheduled=timed_reward(progress,self._pending_joint_efforts,self.actions-self.previous_actions,
+                                   self.failed,self.arrived,elapsed,self.target_time,self.step_dt)
+            self.extras["timing"]=dict(target_s=self.target_time.clone(),elapsed_s=elapsed,
+                                        legacy=reward.clone(),timed=scheduled.clone())
+            if self.cfg.reward_mode=="timed":
+                reward=scheduled
         reward=torch.nan_to_num(reward,nan=-1.,posinf=-1.,neginf=-1.)
         self.extras["time_outs"]=self._transition_truncated.clone()
         self.extras["transition"]=dict(

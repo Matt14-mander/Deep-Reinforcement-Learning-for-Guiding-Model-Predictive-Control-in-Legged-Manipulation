@@ -60,3 +60,15 @@ def generalized_advantage(rewards,values,next_values,terminated,truncated,gamma=
         carry=delta[tick]+gamma*lam*(~(terminated[tick]|truncated[tick]))*carry
         advantage[tick]=carry
     return advantage,advantage+values
+
+
+# Completion time includes initial stance and stopping. No gait labels in reward.
+TIMES_S = (2 + 40/3, 2 + 40/6, 2 + 40/9)
+
+
+def timed_reward(progress, effort, action_change, failed, arrived, elapsed, target, dt):
+    """At gamma=.99, make the success score symmetric in early/late seconds."""
+    cost = .0001*dt*effort.square().mean(-1) + .002*action_change.square().mean(-1)
+    bonus = 10*torch.exp(-(elapsed-target).abs()/3)
+    terminal = torch.where(failed, -10., bonus*arrived.float())
+    return 10*progress - cost + terminal * (.99 ** (1-elapsed/dt))

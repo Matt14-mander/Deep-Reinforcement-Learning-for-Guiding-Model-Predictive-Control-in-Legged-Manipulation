@@ -2,11 +2,15 @@
 import math
 from isaaclab.utils import configclass
 from .quadruped_mpc_env_cfg import QuadrupedMPCEnvCfg
-from .go2_feedback import OBSERVATION_SIZE
+from .go2_feedback import OBSERVATION_SIZE, TIMES_S
 
 
 @configclass
 class Go2AugMPCEnvCfg(QuadrupedMPCEnvCfg):
+    # With a timed command, observation[1] holds signed seconds left / 10.
+    timed_task: bool = False
+    completion_times_s: tuple[float, float, float] = TIMES_S
+    reward_mode: str = "legacy"
     high_level_hz: float = 4.
     policy_velocity_source: str = "measured"
     residual_limit_m: float = .001
