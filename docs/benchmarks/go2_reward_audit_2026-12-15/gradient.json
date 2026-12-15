@@ -1,0 +1,217 @@
+{
+  "iteration": 4,
+  "environments": 8,
+  "requests": 256,
+  "effective": 15,
+  "heads": {
+    "gait": {
+      "effective_norm": 0.007122547831386328,
+      "other_norm": 0.045077718794345856,
+      "total_norm": 0.045298364013433456,
+      "cosine_effective_other": -0.047948841005563736,
+      "cosine_effective_total": 0.10952102392911911,
+      "blocks": [
+        {
+          "start": 0,
+          "requests": 64,
+          "effective": 8,
+          "effective_norm": 0.027636440470814705,
+          "other_norm": 0.17386884987354279,
+          "total_norm": 0.1570184826850891,
+          "cosine_effective_other": -0.6596456170082092,
+          "cosine_effective_total": -0.5544276237487793
+        },
+        {
+          "start": 8,
+          "requests": 64,
+          "effective": 2,
+          "effective_norm": 0.019969290122389793,
+          "other_norm": 0.06990526616573334,
+          "total_norm": 0.07823815941810608,
+          "cosine_effective_other": 0.29932522773742676,
+          "cosine_effective_total": 0.5226821899414062
+        },
+        {
+          "start": 16,
+          "requests": 64,
+          "effective": 0,
+          "effective_norm": 0.0,
+          "other_norm": 0.12692585587501526,
+          "total_norm": 0.12692585587501526,
+          "cosine_effective_other": null,
+          "cosine_effective_total": null
+        },
+        {
+          "start": 24,
+          "requests": 64,
+          "effective": 5,
+          "effective_norm": 0.020410843193531036,
+          "other_norm": 0.07202170789241791,
+          "total_norm": 0.0832987055182457,
+          "cosine_effective_other": 0.454055517911911,
+          "cosine_effective_total": 0.6376173496246338
+        }
+      ]
+    },
+    "period": {
+      "effective_norm": 0.005699662491679192,
+      "other_norm": 0.06252504140138626,
+      "total_norm": 0.06029541417956352,
+      "cosine_effective_other": -0.4297892451286316,
+      "cosine_effective_total": -0.351153165102005,
+      "blocks": [
+        {
+          "start": 0,
+          "requests": 64,
+          "effective": 8,
+          "effective_norm": 0.022941388189792633,
+          "other_norm": 0.21818919479846954,
+          "total_norm": 0.22968871891498566,
+          "cosine_effective_other": 0.4618942439556122,
+          "cosine_effective_total": 0.5386495590209961
+        },
+        {
+          "start": 8,
+          "requests": 64,
+          "effective": 2,
+          "effective_norm": 0.021778948605060577,
+          "other_norm": 0.25177863240242004,
+          "total_norm": 0.2537728250026703,
+          "cosine_effective_other": 0.048677489161491394,
+          "cosine_effective_total": 0.13411562144756317
+        },
+        {
+          "start": 16,
+          "requests": 64,
+          "effective": 0,
+          "effective_norm": 0.0,
+          "other_norm": 0.14030759036540985,
+          "total_norm": 0.14030759036540985,
+          "cosine_effective_other": null,
+          "cosine_effective_total": null
+        },
+        {
+          "start": 24,
+          "requests": 64,
+          "effective": 5,
+          "effective_norm": 0.018130719661712646,
+          "other_norm": 0.1208854466676712,
+          "total_norm": 0.12367802858352661,
+          "cosine_effective_other": 0.08081261068582535,
+          "cosine_effective_total": 0.225584015250206
+        }
+      ]
+    },
+    "stride": {
+      "effective_norm": 0.0626194030046463,
+      "other_norm": 0.6078054904937744,
+      "total_norm": 0.6168375611305237,
+      "cosine_effective_other": 0.09379619359970093,
+      "cosine_effective_total": 0.19393962621688843,
+      "blocks": [
+        {
+          "start": 0,
+          "requests": 64,
+          "effective": 8,
+          "effective_norm": 0.3683147430419922,
+          "other_norm": 0.7870401740074158,
+          "total_norm": 0.6986494064331055,
+          "cosine_effective_other": -0.4604978561401367,
+          "cosine_effective_total": 0.008422650396823883
+        },
+        {
+          "start": 8,
+          "requests": 64,
+          "effective": 2,
+          "effective_norm": 0.16599395871162415,
+          "other_norm": 2.2236335277557373,
+          "total_norm": 2.3065245151519775,
+          "cosine_effective_other": 0.47134265303611755,
+          "cosine_effective_total": 0.5263707637786865
+        },
+        {
+          "start": 16,
+          "requests": 64,
+          "effective": 0,
+          "effective_norm": 0.0,
+          "other_norm": 0.9281845092773438,
+          "total_norm": 0.9281845092773438,
+          "cosine_effective_other": null,
+          "cosine_effective_total": null
+        },
+        {
+          "start": 24,
+          "requests": 64,
+          "effective": 5,
+          "effective_norm": 0.052054453641176224,
+          "other_norm": 1.7474294900894165,
+          "total_norm": 1.759228229522705,
+          "cosine_effective_other": 0.21253332495689392,
+          "cosine_effective_total": 0.2406972497701645
+        }
+      ]
+    }
+  },
+  "replay": [
+    {
+      "start": 0,
+      "effective": 8,
+      "before": 0.17403875291347504,
+      "restored": {
+        "joint": 0.1735343635082245,
+        "boundary": 0.17235209047794342,
+        "no_cycle_gradient": 0.17270225286483765
+      },
+      "fresh": {
+        "joint": 0.17649875581264496,
+        "boundary": 0.16889117658138275,
+        "no_cycle_gradient": 0.17405804991722107
+      }
+    },
+    {
+      "start": 8,
+      "effective": 2,
+      "before": 0.17403875291347504,
+      "restored": {
+        "joint": 0.1721065193414688,
+        "boundary": 0.17189998924732208,
+        "no_cycle_gradient": 0.17248986661434174
+      },
+      "fresh": {
+        "joint": 0.1715899556875229,
+        "boundary": 0.16840191185474396,
+        "no_cycle_gradient": 0.17363595962524414
+      }
+    },
+    {
+      "start": 16,
+      "effective": 0,
+      "before": 0.17403875291347504,
+      "restored": {
+        "joint": 0.17161156237125397,
+        "boundary": 0.17293065786361694,
+        "no_cycle_gradient": 0.17293065786361694
+      },
+      "fresh": {
+        "joint": 0.16987177729606628,
+        "boundary": 0.17455625534057617,
+        "no_cycle_gradient": 0.17455625534057617
+      }
+    },
+    {
+      "start": 24,
+      "effective": 5,
+      "before": 0.17403875291347504,
+      "restored": {
+        "joint": 0.1734418123960495,
+        "boundary": 0.1732129454612732,
+        "no_cycle_gradient": 0.17299601435661316
+      },
+      "fresh": {
+        "joint": 0.17727793753147125,
+        "boundary": 0.17984269559383392,
+        "no_cycle_gradient": 0.17456702888011932
+      }
+    }
+  ]
+}

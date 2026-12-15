@@ -1,0 +1,275 @@
+[
+  {
+    "step": 4,
+    "env": 0,
+    "identity": [
+      0,
+      0,
+      4
+    ],
+    "world_tick": 50,
+    "remaining_mm": 31.732138246297836,
+    "gait": "crawl",
+    "period_slot": 1
+  },
+  {
+    "step": 4,
+    "env": 1,
+    "identity": [
+      1,
+      0,
+      4
+    ],
+    "world_tick": 50,
+    "remaining_mm": 39.732493460178375,
+    "gait": "crawl",
+    "period_slot": 1
+  },
+  {
+    "step": 4,
+    "env": 2,
+    "identity": [
+      2,
+      0,
+      4
+    ],
+    "world_tick": 50,
+    "remaining_mm": 47.73225635290146,
+    "gait": "crawl",
+    "period_slot": 1
+  },
+  {
+    "step": 4,
+    "env": 3,
+    "identity": [
+      3,
+      0,
+      4
+    ],
+    "world_tick": 50,
+    "remaining_mm": 31.731542199850082,
+    "gait": "trot",
+    "period_slot": 1
+  },
+  {
+    "step": 4,
+    "env": 4,
+    "identity": [
+      4,
+      0,
+      4
+    ],
+    "world_tick": 50,
+    "remaining_mm": 39.73118215799332,
+    "gait": "trot",
+    "period_slot": 1
+  },
+  {
+    "step": 4,
+    "env": 5,
+    "identity": [
+      5,
+      0,
+      4
+    ],
+    "world_tick": 50,
+    "remaining_mm": 47.73171991109848,
+    "gait": "trot",
+    "period_slot": 1
+  },
+  {
+    "step": 4,
+    "env": 6,
+    "identity": [
+      6,
+      0,
+      4
+    ],
+    "world_tick": 50,
+    "remaining_mm": 31.73118457198143,
+    "gait": "trot",
+    "period_slot": 1
+  },
+  {
+    "step": 4,
+    "env": 7,
+    "identity": [
+      7,
+      0,
+      4
+    ],
+    "world_tick": 50,
+    "remaining_mm": 39.73088413476944,
+    "gait": "trot",
+    "period_slot": 1
+  },
+  {
+    "step": 4,
+    "env": 8,
+    "identity": [
+      8,
+      0,
+      4
+    ],
+    "world_tick": 50,
+    "remaining_mm": 47.7311834692955,
+    "gait": "trot",
+    "period_slot": 1
+  },
+  {
+    "step": 12,
+    "env": 3,
+    "identity": [
+      3,
+      0,
+      12
+    ],
+    "world_tick": 155,
+    "remaining_mm": 11.550124734640121,
+    "gait": "crawl",
+    "period_slot": 1
+  },
+  {
+    "step": 12,
+    "env": 4,
+    "identity": [
+      4,
+      0,
+      12
+    ],
+    "world_tick": 155,
+    "remaining_mm": 19.540943205356598,
+    "gait": "crawl",
+    "period_slot": 1
+  },
+  {
+    "step": 12,
+    "env": 5,
+    "identity": [
+      5,
+      0,
+      12
+    ],
+    "world_tick": 155,
+    "remaining_mm": 27.550064027309418,
+    "gait": "crawl",
+    "period_slot": 1
+  },
+  {
+    "step": 12,
+    "env": 6,
+    "identity": [
+      6,
+      0,
+      12
+    ],
+    "world_tick": 155,
+    "remaining_mm": 11.551197618246078,
+    "gait": "trot",
+    "period_slot": 1
+  },
+  {
+    "step": 12,
+    "env": 7,
+    "identity": [
+      7,
+      0,
+      12
+    ],
+    "world_tick": 155,
+    "remaining_mm": 19.54028755426407,
+    "gait": "trot",
+    "period_slot": 1
+  },
+  {
+    "step": 12,
+    "env": 8,
+    "identity": [
+      8,
+      0,
+      12
+    ],
+    "world_tick": 155,
+    "remaining_mm": 27.55095809698105,
+    "gait": "trot",
+    "period_slot": 1
+  },
+  {
+    "step": 20,
+    "env": 8,
+    "identity": [
+      8,
+      0,
+      20
+    ],
+    "world_tick": 260,
+    "remaining_mm": 7.238589227199554,
+    "gait": "trot",
+    "period_slot": 1
+  },
+  {
+    "step": 31,
+    "env": 0,
+    "identity": [
+      0,
+      0,
+      31
+    ],
+    "world_tick": 395,
+    "remaining_mm": 11.223968118429184,
+    "gait": "crawl",
+    "period_slot": 1
+  },
+  {
+    "step": 31,
+    "env": 1,
+    "identity": [
+      1,
+      0,
+      31
+    ],
+    "world_tick": 395,
+    "remaining_mm": 19.22253519296646,
+    "gait": "crawl",
+    "period_slot": 1
+  },
+  {
+    "step": 31,
+    "env": 2,
+    "identity": [
+      2,
+      0,
+      31
+    ],
+    "world_tick": 395,
+    "remaining_mm": 27.212761342525482,
+    "gait": "crawl",
+    "period_slot": 1
+  },
+  {
+    "step": 40,
+    "env": 5,
+    "identity": [
+      5,
+      0,
+      40
+    ],
+    "world_tick": 500,
+    "remaining_mm": 6.476782262325287,
+    "gait": "crawl",
+    "period_slot": 1
+  },
+  {
+    "step": 59,
+    "env": 2,
+    "identity": [
+      2,
+      0,
+      59
+    ],
+    "world_tick": 740,
+    "remaining_mm": 6.581805646419525,
+    "gait": "crawl",
+    "period_slot": 1
+  }
+]

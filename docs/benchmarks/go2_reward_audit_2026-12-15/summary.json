@@ -1,0 +1,375 @@
+{
+  "mode": "matched_rule_counterfactual",
+  "seed": 37,
+  "episodes": [
+    {
+      "controller": "trot_only",
+      "row": 6,
+      "target_mm": 32,
+      "elapsed_s": 6.25,
+      "dx_mm": 31.888902187347412,
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "max_drift_mm": 3.154353613639133,
+      "components": {
+        "progress": 3.188890218734741,
+        "speed": 4.5944905281066895,
+        "effort": -0.08042484521865845,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 1.0
+      },
+      "discounted_components": {
+        "progress": 2.9123852252960205,
+        "speed": 4.030906677246094,
+        "effort": -0.07152446359395981,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 0.7856781482696533
+      },
+      "total_reward": 8.697956085205078,
+      "discounted_return": 7.652445316314697
+    },
+    {
+      "controller": "trot_only",
+      "row": 7,
+      "target_mm": 40,
+      "elapsed_s": 6.25,
+      "dx_mm": 39.44283723831177,
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "max_drift_mm": 3.152284120422213,
+      "components": {
+        "progress": 3.9442837238311768,
+        "speed": 4.4773430824279785,
+        "effort": -0.08139294385910034,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 1.0
+      },
+      "discounted_components": {
+        "progress": 3.5641181468963623,
+        "speed": 3.9304308891296387,
+        "effort": -0.07236549258232117,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 0.7856781482696533
+      },
+      "total_reward": 9.335233688354492,
+      "discounted_return": 8.202861785888672
+    },
+    {
+      "controller": "trot_only",
+      "row": 8,
+      "target_mm": 48,
+      "elapsed_s": 8.5,
+      "dx_mm": 50.68314075469971,
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "max_drift_mm": 3.152314592269652,
+      "components": {
+        "progress": 4.531684875488281,
+        "speed": 5.75333833694458,
+        "effort": -0.1145319789648056,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 1.0
+      },
+      "discounted_components": {
+        "progress": 4.040492057800293,
+        "speed": 4.812345027923584,
+        "effort": -0.09776434302330017,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 0.7177305221557617
+      },
+      "total_reward": 11.165491104125977,
+      "discounted_return": 9.467803955078125
+    },
+    {
+      "controller": "trot_then_crawl",
+      "row": 3,
+      "target_mm": 32,
+      "elapsed_s": 11.0,
+      "dx_mm": 32.10186958312988,
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "max_drift_mm": 4.888227492780074,
+      "components": {
+        "progress": 3.1898133754730225,
+        "speed": 5.4568610191345215,
+        "effort": -0.12249703705310822,
+        "action_change": -0.06499999761581421,
+        "failure": 0.0,
+        "arrival": 1.0
+      },
+      "discounted_components": {
+        "progress": 2.600114345550537,
+        "speed": 4.395382881164551,
+        "effort": -0.09991968423128128,
+        "action_change": -0.055070020258426666,
+        "failure": 0.0,
+        "arrival": 0.6491026282310486
+      },
+      "total_reward": 9.459177017211914,
+      "discounted_return": 7.489610195159912
+    },
+    {
+      "controller": "trot_then_crawl",
+      "row": 4,
+      "target_mm": 40,
+      "elapsed_s": 11.0,
+      "dx_mm": 40.07673263549805,
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "max_drift_mm": 5.165115383313601,
+      "components": {
+        "progress": 3.992326498031616,
+        "speed": 5.40728759765625,
+        "effort": -0.12246892601251602,
+        "action_change": -0.06499999761581421,
+        "failure": 0.0,
+        "arrival": 1.0
+      },
+      "discounted_components": {
+        "progress": 3.318308115005493,
+        "speed": 4.357107162475586,
+        "effort": -0.09989883005619049,
+        "action_change": -0.0550747811794281,
+        "failure": 0.0,
+        "arrival": 0.6491026282310486
+      },
+      "total_reward": 10.212145805358887,
+      "discounted_return": 8.169544219970703
+    },
+    {
+      "controller": "crawl_only",
+      "row": 0,
+      "target_mm": 32,
+      "elapsed_s": 16.0,
+      "dx_mm": 31.72290325164795,
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "max_drift_mm": 5.245844362361314,
+      "components": {
+        "progress": 3.172290325164795,
+        "speed": 6.931095123291016,
+        "effort": -0.17167265713214874,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 1.0
+      },
+      "discounted_components": {
+        "progress": 2.282398223876953,
+        "speed": 5.019360542297363,
+        "effort": -0.12699107825756073,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 0.530905544757843
+      },
+      "total_reward": 10.926712989807129,
+      "discounted_return": 7.700673580169678
+    },
+    {
+      "controller": "crawl_only",
+      "row": 1,
+      "target_mm": 40,
+      "elapsed_s": 16.0,
+      "dx_mm": 39.66522216796875,
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "max_drift_mm": 4.9217097824600025,
+      "components": {
+        "progress": 3.966522216796875,
+        "speed": 7.140434741973877,
+        "effort": -0.17169807851314545,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 1.0
+      },
+      "discounted_components": {
+        "progress": 2.9045186042785645,
+        "speed": 5.192286491394043,
+        "effort": -0.12700724601745605,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 0.530905544757843
+      },
+      "total_reward": 11.930258750915527,
+      "discounted_return": 8.495702743530273
+    },
+    {
+      "controller": "trot_then_crawl",
+      "row": 5,
+      "target_mm": 48,
+      "elapsed_s": 18.0,
+      "dx_mm": 51.36537551879883,
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "max_drift_mm": 5.266971192744396,
+      "components": {
+        "progress": 4.463460922241211,
+        "speed": 8.142767906188965,
+        "effort": -0.19881141185760498,
+        "action_change": -0.10499998927116394,
+        "failure": 0.0,
+        "arrival": 1.0
+      },
+      "discounted_components": {
+        "progress": 3.5342869758605957,
+        "speed": 5.830808162689209,
+        "effort": -0.14299999177455902,
+        "action_change": -0.0830475315451622,
+        "failure": 0.0,
+        "arrival": 0.48989027738571167
+      },
+      "total_reward": 13.302417755126953,
+      "discounted_return": 9.628937721252441
+    },
+    {
+      "controller": "crawl_only",
+      "row": 2,
+      "target_mm": 48,
+      "elapsed_s": 22.75,
+      "dx_mm": 51.294922828674316,
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "max_drift_mm": 5.272945983475668,
+      "components": {
+        "progress": 4.470508098602295,
+        "speed": 9.325043678283691,
+        "effort": -0.2553776800632477,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 1.0
+      },
+      "discounted_components": {
+        "progress": 3.1100313663482666,
+        "speed": 6.055469989776611,
+        "effort": -0.16607330739498138,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 0.40473195910453796
+      },
+      "total_reward": 14.535173416137695,
+      "discounted_return": 9.399160385131836
+    },
+    {
+      "controller": "stand",
+      "row": 9,
+      "target_mm": 32,
+      "elapsed_s": 60.0,
+      "dx_mm": 0.2633333206176758,
+      "arrived": false,
+      "failed": false,
+      "truncated": true,
+      "max_drift_mm": 1.4498192621739578,
+      "components": {
+        "progress": 0.026333332061767578,
+        "speed": 42.15690231323242,
+        "effort": -0.5708493590354919,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 0.0
+      },
+      "discounted_components": {
+        "progress": 0.026249559596180916,
+        "speed": 15.998334884643555,
+        "effort": -0.21652428805828094,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 0.0
+      },
+      "total_reward": 41.60738754272461,
+      "discounted_return": 15.803059577941895
+    },
+    {
+      "controller": "stand",
+      "row": 10,
+      "target_mm": 40,
+      "elapsed_s": 60.0,
+      "dx_mm": 0.2630949020385742,
+      "arrived": false,
+      "failed": false,
+      "truncated": true,
+      "max_drift_mm": 1.449895506145329,
+      "components": {
+        "progress": 0.026309490203857422,
+        "speed": 42.157684326171875,
+        "effort": -0.570850133895874,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 0.0
+      },
+      "discounted_components": {
+        "progress": 0.02626517042517662,
+        "speed": 15.998204231262207,
+        "effort": -0.2165244072675705,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 0.0
+      },
+      "total_reward": 41.6081428527832,
+      "discounted_return": 15.802945137023926
+    },
+    {
+      "controller": "stand",
+      "row": 11,
+      "target_mm": 48,
+      "elapsed_s": 60.0,
+      "dx_mm": 0.2630949020385742,
+      "arrived": false,
+      "failed": false,
+      "truncated": true,
+      "max_drift_mm": 1.4501517320529775,
+      "components": {
+        "progress": 0.026309490203857422,
+        "speed": 42.15795135498047,
+        "effort": -0.5708491206169128,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 0.0
+      },
+      "discounted_components": {
+        "progress": 0.026249123737215996,
+        "speed": 15.998530387878418,
+        "effort": -0.216524139046669,
+        "action_change": -0.004999999888241291,
+        "failure": 0.0,
+        "arrival": 0.0
+      },
+      "total_reward": 41.60841369628906,
+      "discounted_return": 15.803256034851074
+    }
+  ],
+  "return_gaps": [
+    {
+      "target_mm": 32,
+      "crawl_minus_trot_reward": 1.4675359725952148,
+      "crawl_minus_trot_discounted_return": 0.21106338500976562,
+      "crawl_extra_seconds": 5.0
+    },
+    {
+      "target_mm": 40,
+      "crawl_minus_trot_reward": 1.7181129455566406,
+      "crawl_minus_trot_discounted_return": 0.3261585235595703,
+      "crawl_extra_seconds": 5.0
+    },
+    {
+      "target_mm": 48,
+      "crawl_minus_trot_reward": 1.2327556610107422,
+      "crawl_minus_trot_discounted_return": -0.22977733612060547,
+      "crawl_extra_seconds": 4.75
+    }
+  ],
+  "note": "Matched initial states and goals; gait choice changes subsequent states. Not historical PPO advantages."
+}

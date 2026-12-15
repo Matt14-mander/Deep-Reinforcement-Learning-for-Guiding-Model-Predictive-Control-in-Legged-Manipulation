@@ -1,0 +1,92 @@
+[
+  {
+    "goal": 32,
+    "break_even_per_s": 0.0721489129456099,
+    "closest_schedule": {
+      "3": "trot_then_crawl",
+      "6": "trot_only",
+      "9": "trot_only",
+      "12": "trot_only"
+    },
+    "winners_among_successes": {
+      "old_3mmps": "crawl_only",
+      "candidate_3mmps": "trot_only",
+      "old_6mmps": "crawl_only",
+      "candidate_6mmps": "trot_only",
+      "old_9mmps": "trot_only",
+      "candidate_9mmps": "trot_only",
+      "old_12mmps": "trot_only",
+      "candidate_12mmps": "trot_only"
+    },
+    "crawl_minus_mixed": {
+      "old": 0.21106283284122807,
+      "cost_015": -0.22774384675560722,
+      "cost_080": -2.1292394583418934,
+      "candidate": -3.193013227061494
+    },
+    "stand_minus_mixed_old": 8.313452168540671,
+    "time_only_abort_beats_success": true,
+    "candidate_fast_preferred": true,
+    "candidate_abort_beats_success": false
+  },
+  {
+    "goal": 40,
+    "break_even_per_s": 0.11149338829231678,
+    "closest_schedule": {
+      "3": "crawl_only",
+      "6": "trot_then_crawl",
+      "9": "trot_only",
+      "12": "trot_only"
+    },
+    "winners_among_successes": {
+      "old_3mmps": "crawl_only",
+      "candidate_3mmps": "trot_only",
+      "old_6mmps": "crawl_only",
+      "candidate_6mmps": "trot_only",
+      "old_9mmps": "trot_only",
+      "candidate_9mmps": "trot_only",
+      "old_12mmps": "trot_only",
+      "candidate_12mmps": "trot_only"
+    },
+    "crawl_minus_mixed": {
+      "old": 0.32616029009034797,
+      "cost_015": -0.11264638950648731,
+      "cost_080": -2.0141420010927735,
+      "candidate": -3.077915769812373
+    },
+    "stand_minus_mixed_old": 7.633396354000167,
+    "time_only_abort_beats_success": true,
+    "candidate_fast_preferred": true,
+    "candidate_abort_beats_success": false
+  },
+  {
+    "goal": 48,
+    "break_even_per_s": -0.10901968709507737,
+    "closest_schedule": {
+      "3": "trot_then_crawl",
+      "6": "trot_only",
+      "9": "trot_only",
+      "12": "trot_only"
+    },
+    "winners_among_successes": {
+      "old_3mmps": "trot_then_crawl",
+      "candidate_3mmps": "trot_only",
+      "old_6mmps": "trot_then_crawl",
+      "candidate_6mmps": "trot_only",
+      "old_9mmps": "trot_only",
+      "candidate_9mmps": "trot_only",
+      "old_12mmps": "trot_only",
+      "candidate_12mmps": "trot_only"
+    },
+    "crawl_minus_mixed": {
+      "old": -0.22977729856313545,
+      "cost_015": -0.5459274885229695,
+      "cost_080": -1.91591164501558,
+      "candidate": -2.682336347948512
+    },
+    "stand_minus_mixed_old": 6.174319776860747,
+    "time_only_abort_beats_success": true,
+    "candidate_fast_preferred": true,
+    "candidate_abort_beats_success": false
+  }
+]

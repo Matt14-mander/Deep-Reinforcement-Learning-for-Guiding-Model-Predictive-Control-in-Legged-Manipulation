@@ -60,7 +60,7 @@ def run(args):
     cfg.seed=args.seed
     cfg.sim.device=args.device
     cfg.episode_length_s=60.
-    cfg.scene.num_envs=8 if args.mode=="sample" else 6
+    cfg.scene.num_envs=8 if args.mode=="sample" else (12 if args.mode=="calibrate" else 6)
     print("[diagnosis] creating PhysX environment",flush=True)
     env=DiagnosticEnv(cfg)
     print("[diagnosis] environment ready",flush=True)
@@ -68,28 +68,39 @@ def run(args):
         obs,_=env.reset(seed=args.seed)
         print("[diagnosis] reset complete",flush=True)
         obs=obs["policy"]
-        if args.mode=="paired":
+        if args.mode in ("paired","calibrate"):
             initial=env._state().clone()
-            assert torch.allclose(initial[:3],initial[3:],atol=2e-6,rtol=0)
-            active=torch.ones(6,device=env.device,dtype=torch.bool)
-            total=torch.zeros(6,6,device=env.device)
+            n=env.num_envs
+            assert torch.allclose(initial[:3].repeat(n//3,1),initial,atol=2e-6,rtol=0)
+            if n==12:
+                # Negative local ticks keep the last three robots in initial stance.
+                for clock in env.clocks[9:]:
+                    clock.tick=-int(cfg.episode_length_s/cfg.mpc_dt)-1
+            traces=[[] for _ in range(n)]
+            active=torch.ones(n,device=env.device,dtype=torch.bool)
+            total=torch.zeros(n,6,device=env.device)
             discounted=torch.zeros_like(total)
             records=[]
             events=[]
             with torch.no_grad():
                 for step in range(env.max_episode_length):
-                    actions=torch.zeros(6,4,device=env.device)
+                    actions=torch.zeros(n,4,device=env.device)
                     actions[:,0]=-1
-                    remaining=env.commands[3:,0]-env._state()[3:,0]
-                    actions[3:,0]=torch.where(remaining>.03,1.,-1.)
+                    remaining=env.commands[3:6,0]-env._state()[3:6,0]
+                    actions[3:6,0]=torch.where(remaining>.03,1.,-1.)
+                    actions[6:9,0]=1
                     following,reward,term,trunc,info=env.step(actions)
                     d=env.diag
+                    if n==12:
+                        data=torch.cat((d["parts"],d["state"][:,[0,19]],d["drift"].amax(-1,keepdim=True)),1).cpu().tolist()
+                        for row in active.nonzero().flatten().tolist():
+                            traces[row].append(data[row])
                     total[active]+=d["parts"][active]
                     discounted[active]+=(.99**step)*d["parts"][active]
                     events.extend([dict(step=step,**e) for e in d["events"] if active[e["env"]]])
                     for row in (active&(term|trunc)).nonzero().flatten().tolist():
                         active[row]=False
-                        records.append(dict(controller="crawl_only" if row<3 else "trot_then_crawl",
+                        records.append(dict(controller=("crawl_only","trot_then_crawl","trot_only","stand")[row//3],row=row,
                             target_mm=[32,40,48][row%3],elapsed_s=(step+1)*.25,
                             dx_mm=1000*(d["state"][row,0]-initial[row,0]).item(),
                             arrived=bool(d["arrived"][row]),failed=bool(d["failed"][row]),truncated=bool(trunc[row]),
@@ -108,7 +119,10 @@ def run(args):
                 gaps.append(dict(target_mm=goal,crawl_minus_trot_reward=a["total_reward"]-b["total_reward"],
                     crawl_minus_trot_discounted_return=a["discounted_return"]-b["discounted_return"],
                     crawl_extra_seconds=a["elapsed_s"]-b["elapsed_s"]))
-            assert len(records)==6
+            assert len(records)==n
+            if n==12:
+                save_json(args.output/"physical_traces.json",dict(dt=env.step_dt,gamma=.99,
+                    columns=[*PARTS,"x_m","vx_mps","drift_m"],rows=traces))
             report=dict(mode="matched_rule_counterfactual",seed=args.seed,episodes=records,return_gaps=gaps,
                 note="Matched initial states and goals; gait choice changes subsequent states. Not historical PPO advantages.")
             save_json(args.output/"events.json",events)
@@ -184,7 +198,7 @@ def run(args):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode",choices=["sample","paired"],required=True)
+    parser.add_argument("--mode",choices=["sample","paired","calibrate"],required=True)
     parser.add_argument("--checkpoints",type=Path,nargs="*")
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--steps",type=int,default=192)

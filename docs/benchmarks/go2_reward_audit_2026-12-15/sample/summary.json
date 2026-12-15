@@ -1,0 +1,169 @@
+{
+  "mode": "fresh_frozen_checkpoint_rollout",
+  "historical_replay": false,
+  "seed": 37,
+  "checkpoint_iteration": 4,
+  "probe_iterations": [
+    1,
+    4
+  ],
+  "rollout_steps": 32,
+  "advantage_block_steps": 8,
+  "target_goals_mm": [
+    32,
+    40,
+    48
+  ],
+  "goal_assignment": "env_id_mod_3",
+  "desired_speed_mps": 0.006,
+  "probe_observations": "same request-submission observations at latest-policy effective boundaries",
+  "transitions": 256,
+  "effective_cycle_decisions": 15,
+  "effective_fraction": 0.05859375,
+  "effective_by_gait": {
+    "crawl": {
+      "raw": {
+        "count": 13,
+        "mean": 1.7605668306350708,
+        "positive_fraction": 1.0
+      },
+      "normalized": {
+        "count": 13,
+        "mean": 0.31596192717552185,
+        "positive_fraction": 0.692307710647583
+      },
+      "period_counts": [
+        1,
+        10,
+        2
+      ],
+      "period_advantages": [
+        {
+          "count": 1,
+          "mean": 0.5924261808395386,
+          "positive_fraction": 1.0
+        },
+        {
+          "count": 10,
+          "mean": 0.33161768317222595,
+          "positive_fraction": 0.699999988079071
+        },
+        {
+          "count": 2,
+          "mean": 0.09945103526115417,
+          "positive_fraction": 0.5
+        }
+      ]
+    },
+    "trot": {
+      "raw": {
+        "count": 2,
+        "mean": 2.1683154106140137,
+        "positive_fraction": 1.0
+      },
+      "normalized": {
+        "count": 2,
+        "mean": 0.14910182356834412,
+        "positive_fraction": 1.0
+      },
+      "period_counts": [
+        0,
+        2,
+        0
+      ],
+      "period_advantages": [
+        {
+          "count": 0,
+          "mean": null,
+          "positive_fraction": null
+        },
+        {
+          "count": 2,
+          "mean": 0.14910182356834412,
+          "positive_fraction": 1.0
+        },
+        {
+          "count": 0,
+          "mean": null,
+          "positive_fraction": null
+        }
+      ]
+    }
+  },
+  "unapplied_categorical_change_penalty_total": -1.4399998188018799,
+  "applied_categorical_change_penalty_total": -0.0949999988079071,
+  "unapplied_categorical_requests": {
+    "count": 241,
+    "mean": -0.018280889838933945,
+    "positive_fraction": 0.54356849193573
+  },
+  "submitted_trot_count": 28,
+  "mixed_mode_transitions": 2,
+  "reward_by_actual_mode": {
+    "settle": {
+      "transitions": 32,
+      "mean_components": {
+        "progress": 0.006051547825336456,
+        "speed": 0.17957305908203125,
+        "effort": -0.002375983167439699,
+        "action_change": -0.009673296473920345,
+        "failure": 0.0,
+        "arrival": 0.0
+      }
+    },
+    "crawl": {
+      "transitions": 206,
+      "mean_components": {
+        "progress": 0.07404353469610214,
+        "speed": 0.08811252564191818,
+        "effort": -0.002793682971969247,
+        "action_change": -0.006646816618740559,
+        "failure": 0.0,
+        "arrival": 0.0
+      }
+    },
+    "trot": {
+      "transitions": 16,
+      "mean_components": {
+        "progress": 0.24650391936302185,
+        "speed": 0.1413167417049408,
+        "effort": -0.003336607478559017,
+        "action_change": -0.00544901704415679,
+        "failure": 0.0,
+        "arrival": 0.0
+      }
+    },
+    "hold": {
+      "transitions": 0,
+      "mean_components": {
+        "progress": null,
+        "speed": null,
+        "effort": null,
+        "action_change": null,
+        "failure": null,
+        "arrival": null
+      }
+    }
+  },
+  "mean_boundary_trot_probability": 0.1740387459595998,
+  "gae_weight_one_crawl_cycle": 0.1839513065607119,
+  "stationary_speed_reward_per_second": 0.6976763010025024,
+  "boundary_probability_by_checkpoint": {
+    "1": {
+      "mean_trot_probability": 0.17964699864387512,
+      "mean_period_probability": [
+        0.10631693651278813,
+        0.7850146015485128,
+        0.10866845498482386
+      ]
+    },
+    "4": {
+      "mean_trot_probability": 0.1740387459595998,
+      "mean_period_probability": [
+        0.10500206798315048,
+        0.7816316564877828,
+        0.11336626609166463
+      ]
+    }
+  }
+}
