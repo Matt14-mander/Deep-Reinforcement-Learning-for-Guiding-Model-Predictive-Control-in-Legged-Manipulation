@@ -1,0 +1,34 @@
+[
+  {
+    "group": "B1",
+    "iteration": 1,
+    "trot_minus_crawl_upper": -1.3440780715318397,
+    "alternative_minus_middle_upper": -1.8770206289482303,
+    "always_crawl": true,
+    "always_middle": true
+  },
+  {
+    "group": "B2",
+    "iteration": 1,
+    "trot_minus_crawl_upper": -1.3488919485826045,
+    "alternative_minus_middle_upper": -1.8729985597310588,
+    "always_crawl": true,
+    "always_middle": true
+  },
+  {
+    "group": "B3",
+    "iteration": 1,
+    "trot_minus_crawl_upper": -1.343661881168373,
+    "alternative_minus_middle_upper": -1.8613777111895615,
+    "always_crawl": true,
+    "always_middle": true
+  },
+  {
+    "group": "B4",
+    "iteration": 1,
+    "trot_minus_crawl_upper": -1.3447979245102033,
+    "alternative_minus_middle_upper": -1.8492683726362884,
+    "always_crawl": true,
+    "always_middle": true
+  }
+]

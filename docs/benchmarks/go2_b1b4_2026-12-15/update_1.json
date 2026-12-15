@@ -1,0 +1,61 @@
+{
+  "wall_s": 259.3439999999973,
+  "stats": [
+    {
+      "group": "B1",
+      "iteration": 1,
+      "samples": 240,
+      "requests": 240,
+      "effective": 11,
+      "success": 3,
+      "failed": 0,
+      "timeouts": 0,
+      "loss": 1.677064061164856,
+      "actor_change": 0.048841070383787155,
+      "gradient_norm": 3.370624303817749,
+      "epochs": 4
+    },
+    {
+      "group": "B2",
+      "iteration": 1,
+      "samples": 240,
+      "requests": 240,
+      "effective": 11,
+      "success": 3,
+      "failed": 0,
+      "timeouts": 0,
+      "loss": 2.081573963165283,
+      "actor_change": 0.04932089522480965,
+      "gradient_norm": 2.0708165168762207,
+      "epochs": 4
+    },
+    {
+      "group": "B3",
+      "iteration": 1,
+      "samples": 240,
+      "requests": 10,
+      "effective": 10,
+      "success": 3,
+      "failed": 0,
+      "timeouts": 0,
+      "loss": 1.5916149616241455,
+      "actor_change": 0.04809018224477768,
+      "gradient_norm": 2.5221447944641113,
+      "epochs": 4
+    },
+    {
+      "group": "B4",
+      "iteration": 1,
+      "samples": 240,
+      "requests": 10,
+      "effective": 10,
+      "success": 3,
+      "failed": 0,
+      "timeouts": 0,
+      "loss": 0.17816050350666046,
+      "actor_change": 0.0502508170902729,
+      "gradient_norm": 1.5334876775741577,
+      "epochs": 4
+    }
+  ]
+}

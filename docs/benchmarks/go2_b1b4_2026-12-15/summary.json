@@ -1,0 +1,139 @@
+{
+  "seed": 37,
+  "updates": 1,
+  "sampling_wall_s": 259.3439999999973,
+  "effective_per_wall_s": 0.1619470664445695,
+  "training": {
+    "B1": {
+      "samples": 240,
+      "requests": 240,
+      "effective": 11,
+      "trot": 3,
+      "success": 3,
+      "failed": 0,
+      "timeouts": 0
+    },
+    "B2": {
+      "samples": 240,
+      "requests": 240,
+      "effective": 11,
+      "trot": 3,
+      "success": 3,
+      "failed": 0,
+      "timeouts": 0
+    },
+    "B3": {
+      "samples": 240,
+      "requests": 10,
+      "effective": 10,
+      "trot": 1,
+      "success": 3,
+      "failed": 0,
+      "timeouts": 0
+    },
+    "B4": {
+      "samples": 240,
+      "requests": 10,
+      "effective": 10,
+      "trot": 1,
+      "success": 3,
+      "failed": 0,
+      "timeouts": 0
+    }
+  },
+  "matching_events": {
+    "1": {
+      "B1_B2": true,
+      "B3_B4": true
+    }
+  },
+  "evaluation": {
+    "B1": {
+      "arrivals": 3,
+      "failures": 0,
+      "timeouts": 0,
+      "physical_pass": true,
+      "time_mae_s": 5.407407407407407,
+      "mean_error_mm": 0.3829781214396159,
+      "peak_drift_mm": 4.9226251600851905,
+      "schedules": [
+        "crawl/crawl",
+        "crawl/crawl",
+        "crawl/crawl"
+      ],
+      "elapsed_s": [
+        16.0,
+        16.0,
+        16.0
+      ]
+    },
+    "B2": {
+      "arrivals": 3,
+      "failures": 0,
+      "timeouts": 0,
+      "physical_pass": true,
+      "time_mae_s": 5.407407407407407,
+      "mean_error_mm": 0.2776964505513509,
+      "peak_drift_mm": 4.91978240700101,
+      "schedules": [
+        "crawl/crawl",
+        "crawl/crawl",
+        "crawl/crawl"
+      ],
+      "elapsed_s": [
+        16.0,
+        16.0,
+        16.0
+      ]
+    },
+    "B3": {
+      "arrivals": 3,
+      "failures": 0,
+      "timeouts": 0,
+      "physical_pass": true,
+      "time_mae_s": 5.407407407407407,
+      "mean_error_mm": 0.3857596715291341,
+      "peak_drift_mm": 4.922395469056611,
+      "schedules": [
+        "crawl/crawl",
+        "crawl/crawl",
+        "crawl/crawl"
+      ],
+      "elapsed_s": [
+        16.0,
+        16.0,
+        16.0
+      ]
+    },
+    "B4": {
+      "arrivals": 3,
+      "failures": 0,
+      "timeouts": 0,
+      "physical_pass": true,
+      "time_mae_s": 5.407407407407407,
+      "mean_error_mm": 0.38230260213216144,
+      "peak_drift_mm": 4.922073308029722,
+      "schedules": [
+        "crawl/crawl",
+        "crawl/crawl",
+        "crawl/crawl"
+      ],
+      "elapsed_s": [
+        16.0,
+        16.0,
+        16.0
+      ]
+    }
+  },
+  "rule_time_mae_s": {
+    "crawl": 5.407407442728679,
+    "mixed": 3.2962961196899414,
+    "trot": 4.342592557271321,
+    "scheduled": 0.6203705469767252
+  },
+  "contrasts": {
+    "timed_minus_legacy_s": 0.0,
+    "event_minus_fixed_s": 0.0,
+    "interaction_s": 0.0
+  }
+}
