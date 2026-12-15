@@ -15,6 +15,67 @@ class Tests(unittest.TestCase):
         self.obs = torch.randn(3, 57).repeat(4, 1)
         self.req = Requests(self.models, "cpu", 37)
 
+    def test_only_discrete_bias_changes(self):
+        from go2_ablation import BIASES
+
+        torch.manual_seed(37)
+        ref = FeedbackPolicy()
+        for name, (g, p) in BIASES.items():
+            torch.manual_seed(37)
+            model = Policy(name)
+            expected = ref.state_dict()
+            for k, v in model.state_dict().items():
+                target = expected[k].clone()
+                if k == "actor.2.bias":
+                    target[0] = g
+                    target[3] = p
+                torch.testing.assert_close(v, target, rtol=0, atol=0)
+            gait, period, _ = model.distributions(self.obs)
+            torch.testing.assert_close(gait.probs[0], torch.tensor([g, 0.0]).softmax(0))
+            torch.testing.assert_close(
+                period.probs[0], torch.tensor([0.0, p, 0.0]).softmax(0)
+            )
+
+    def test_multiblock_ownership(self):
+        models = [Policy(n) for n in ("weak", "zero") for _ in range(4)]
+        req = Requests(models, "cpu", 37)
+        obs = self.obs.repeat(2, 1)
+        action = req.begin(obs, torch.zeros(24, 4), False)
+        torch.testing.assert_close(
+            req.latent[:, 4], torch.tensor(([1.0] * 6 + [0.0] * 6) * 2)
+        )
+        torch.testing.assert_close(action[:, 3], action[:3, 3].repeat(8))
+        ids = torch.stack(
+            [
+                torch.arange(24),
+                torch.zeros(24, dtype=torch.long),
+                torch.zeros(24, dtype=torch.long),
+            ],
+            1,
+        )
+        applied = torch.full_like(ids, -1)
+        for row in [6, 9, 18, 21]:
+            req.dispatch(row, action)
+            applied[row] = ids[row]
+        self.assertEqual(
+            int(req.check(dict(identity=ids, applied_cycle_request=applied)).sum()), 4
+        )
+        torch.testing.assert_close(action[18], action[21])
+        applied[18] = -1
+        with self.assertRaises(RuntimeError):
+            req.check(dict(identity=ids, applied_cycle_request=applied))
+
+    def test_exact_initial_modes_and_tie_break(self):
+        # Identical logits produce index 0 under PyTorch argmax.
+        for variant, slot in (("original", 1), ("weak", 1), ("zero", 0)):
+            models = [Policy(variant) for _ in range(4)]
+            req = Requests(models, "cpu", 7)
+            actions = req.begin(self.obs, torch.zeros(12, 4), True)
+            for row in range(6, 12):
+                req.dispatch(row, actions)
+            self.assertTrue((actions[:, 0] == -1).all())
+            self.assertTrue((actions[:, 2] == slot - 1).all())
+
     def test_pairing_and_ownership(self):
         held = torch.rand(12, 4)
         action = self.req.begin(self.obs, held, False)

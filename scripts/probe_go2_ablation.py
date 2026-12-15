@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 import json
 import torch
-from go2_ablation import Policy, GROUPS
+from go2_ablation import Policy
 
 
 def difference_bound(layer, challenger, incumbent):
@@ -24,7 +24,7 @@ def inspect(folder):
         folder.glob("update_*.json"), key=lambda p: int(p.stem.split("_")[1])
     ):
         iteration = int(update.stem.split("_")[1])
-        for name in GROUPS:
+        for name in task["groups"]:
             state = torch.load(
                 folder / f"{name}_{iteration:04d}.pt",
                 map_location="cpu",

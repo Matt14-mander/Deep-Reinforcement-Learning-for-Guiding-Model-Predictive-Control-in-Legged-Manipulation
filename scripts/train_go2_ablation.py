@@ -7,7 +7,16 @@ from isaaclab.app import AppLauncher
 
 def run(args):
     import torch
-    from go2_ablation import Policy, Requests, GROUPS, TIMES
+    from go2_ablation import Policy, Requests, GROUPS as arms, TIMES, BIASES
+
+    if len(set(args.init)) != len(args.init) or not set(args.init) <= BIASES.keys():
+        raise ValueError("Invalid initialization set")
+    GROUPS = (
+        arms
+        if args.init == ["original"]
+        else tuple(f"{name}_{arm}" for name in args.init for arm in arms)
+    )
+    count = 3 * len(GROUPS)
     from go2_feedback_ppo import update
     from go2_feedback_training import save_json, save_checkpoint
 
@@ -39,7 +48,9 @@ def run(args):
             super()._get_rewards()
             t = self.extras["timing"]
             reward = torch.where(
-                torch.arange(12, device=self.device) % 6 >= 3, t["timed"], t["legacy"]
+                torch.arange(count, device=self.device) % 6 >= 3,
+                t["timed"],
+                t["legacy"],
             )
             self.extras["transition"]["reward"] = reward.clone()
             self.end = (
@@ -53,7 +64,7 @@ def run(args):
     cfg = Go2AugMPCEnvCfg()
     cfg.seed = args.seed
     cfg.sim.device = args.device
-    cfg.scene.num_envs = 12
+    cfg.scene.num_envs = count
     cfg.timed_task = True
     cfg.completion_times_s = TIMES
     cfg.episode_length_s = 20.0
@@ -64,6 +75,8 @@ def run(args):
         models = [Policy().to(dev) for _ in GROUPS]
         for model in models[1:]:
             model.load_state_dict(models[0].state_dict())
+        for i, model in enumerate(models):
+            model.set_bias(args.init[i // 4])
         opts = [torch.optim.Adam(m.parameters(), lr=3e-4) for m in models]
         req = Requests(models, dev, args.seed)
         env.requests = req
@@ -76,6 +89,8 @@ def run(args):
             hz=4,
             groups=GROUPS,
         )
+        if args.init != ["original"]:
+            task["initializations"] = {name: BIASES[name] for name in args.init}
         if args.evaluate:
             import json
 
@@ -110,7 +125,7 @@ def run(args):
             initial, initial[:1].expand_as(initial), atol=2e-6, rtol=0
         )
         torch.testing.assert_close(
-            obs[:, 1] * 10, torch.tensor(TIMES, device=dev).repeat(4)
+            obs[:, 1] * 10, torch.tensor(TIMES, device=dev).repeat(len(GROUPS))
         )
         events = []
 
@@ -120,7 +135,7 @@ def run(args):
             t = info["transition"]
             applied = req.check(t)
             timing = info["timing"]
-            for i, key in enumerate(("legacy", "timed", "legacy", "timed")):
+            for i, key in enumerate(("legacy", "timed") * (len(GROUPS) // 2)):
                 sl = slice(3 * i, 3 * i + 3)
                 torch.testing.assert_close(r[sl], timing[key][sl])
             torch.testing.assert_close(
@@ -174,12 +189,32 @@ def run(args):
 
         for iteration in range(1, 1 if args.evaluate else args.updates + 1):
             rows = []
+            episodes = []
+            peak = torch.zeros(count, device=dev)
             events.clear()
             begin = time.monotonic()
             with torch.no_grad():
                 for k in range(args.steps):
                     nxt, r, term, trunc, info, applied = step(obs, False, k)
                     t = info["transition"]
+                    x, drift, stable, load = env.end
+                    peak = torch.maximum(peak, drift.float())
+                    for row in (term | trunc).nonzero().flatten().tolist():
+                        episodes.append(
+                            dict(
+                                row=row,
+                                identity=t["identity"][row].tolist(),
+                                elapsed=float(info["timing"]["elapsed_s"][row]),
+                                target=float(info["timing"]["target_s"][row]),
+                                success=bool(t["terminated_success"][row]),
+                                failed=bool(t["terminated_failure"][row]),
+                                timeout=bool(trunc[row]),
+                                stable=stable[row],
+                                min_load=float(load[row]),
+                                drift_mm=float(drift[row]) * 1000,
+                                error_mm=abs(40 - float(x[row]) * 1000),
+                            )
+                        )
                     rows.append(
                         tuple(
                             v.clone()
@@ -202,6 +237,10 @@ def run(args):
                         print("training", iteration, k + 1, len(events), flush=True)
             wall = time.monotonic() - begin
             save_json(args.output / f"events_{iteration}.json", events)
+            save_json(
+                args.output / f"physical_{iteration}.json",
+                dict(episodes=episodes, peak_mm=(peak * 1000).tolist()),
+            )
             stats = []
             for i, (model, opt, name) in enumerate(zip(models, opts, GROUPS)):
                 x, z, rewards, term, trunc, b, applied, ids, success, failure = [
@@ -297,9 +336,9 @@ def run(args):
                     )
                 if (k + 1) % 8 == 0:
                     print("evaluation", k + 1, len(results), flush=True)
-                if len(results) == 12:
+                if len(results) == count:
                     break
-        save_json(args.output / "evaluation.json", [results[i] for i in range(12)])
+        save_json(args.output / "evaluation.json", [results[i] for i in range(count)])
         save_json(
             args.output / "evaluated_iteration.json", dict(iteration=args.updates)
         )
@@ -311,6 +350,9 @@ def run(args):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--init", nargs="+", choices=["original", "weak", "zero"], default=["original"]
+    )
     p.add_argument("--evaluate", action="store_true")
     p.add_argument("--seed", type=int, default=37)
     p.add_argument("--steps", type=int, default=80)

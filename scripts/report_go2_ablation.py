@@ -19,8 +19,12 @@ def read(file):
 
 def summarize(folder):
     task = read(folder / "task.json")
+    variants = task.get("initializations", {})
+    groups = (
+        [f"{name}_{g}" for name in variants for g in GROUPS] if variants else GROUPS
+    )
     if (
-        task["groups"] != GROUPS
+        task["groups"] != groups
         or task["goal_mm"] != 40
         or task["times"] != [2 + 40 / 3, 10.0, 2 + 40 / 9]
     ):
@@ -35,7 +39,7 @@ def summarize(folder):
         name: dict(
             samples=0, requests=0, effective=0, trot=0, success=0, failed=0, timeouts=0
         )
-        for name in GROUPS
+        for name in groups
     }
     wall = 0.0
     for i, file in enumerate(updates, 1):
@@ -51,16 +55,16 @@ def summarize(folder):
             ]
 
         paired[str(i)] = {
-            "B1_B2": signature(0) == signature(1),
-            "B3_B4": signature(2) == signature(3),
+            f"{groups[k]}_{groups[k+1]}": signature(k) == signature(k + 1)
+            for k in range(0, len(groups), 2)
         }
-        if [s["group"] for s in data["stats"]] != GROUPS:
+        if [s["group"] for s in data["stats"]] != groups:
             raise ValueError("Missing group")
         seen = set()
         for e in events:
             key = tuple(e["identity"])
             if (
-                not 0 <= e["row"] < 12
+                not 0 <= e["row"] < 3 * len(groups)
                 or e["row"] != key[0]
                 or key in seen
                 or not 0 <= e["step"] < task["steps"]
@@ -68,13 +72,13 @@ def summarize(folder):
                 raise ValueError("Invalid event identity")
             seen.add(key)
         for j, s in enumerate(data["stats"]):
-            g = GROUPS[j]
+            g = groups[j]
             ev = [e for e in events if e["row"] // 3 == j]
             if (
                 s["iteration"] != i
                 or s["effective"] != len(ev)
                 or s["samples"] != 3 * task["steps"]
-                or s["requests"] != (s["samples"] if j < 2 else len(ev))
+                or s["requests"] != (s["samples"] if j % 4 < 2 else len(ev))
                 or s["actor_change"] <= 0
             ):
                 raise ValueError("Bad update or request accounting")
@@ -83,14 +87,14 @@ def summarize(folder):
                     sum(e["action"][0] > 0 for e in ev) if k == "trot" else s[k]
                 )
     rows = read(folder / "evaluation.json")
-    if len(rows) != 12:
+    if len(rows) != 3 * len(groups):
         raise ValueError("Incomplete evaluation")
     if (folder / "evaluated_iteration.json").exists() and read(
         folder / "evaluated_iteration.json"
     )["iteration"] != len(updates):
         raise ValueError("Evaluation and updates disagree")
     results = {}
-    for i, g in enumerate(GROUPS):
+    for i, g in enumerate(groups):
         group = rows[i * 3 : i * 3 + 3]
         for r, t in zip(group, task["times"]):
             if (
@@ -132,15 +136,22 @@ def summarize(folder):
         next(r["time_error_s"] for r in rules if r["slot"] == i and r["arm"] == name)
         for i, name in enumerate(("crawl", "mixed", "trot"))
     )
-    scores = [r["time_mae_s"] for r in results.values()]
-    contrasts = None
-    if all(r["physical_pass"] for r in results.values()):
-        a, b, c, d = scores
-        contrasts = dict(
+
+    def contrast(arms):
+        if not all(results[g]["physical_pass"] for g in arms):
+            return None
+        a, b, c, d = [results[g]["time_mae_s"] for g in arms]
+        return dict(
             timed_minus_legacy_s=((b - a) + (d - c)) / 2,
             event_minus_fixed_s=((c - a) + (d - b)) / 2,
             interaction_s=(d - c) - (b - a),
         )
+
+    contrasts = (
+        {n: contrast(groups[i * 4 : i * 4 + 4]) for i, n in enumerate(variants)}
+        if variants
+        else contrast(groups)
+    )
     return dict(
         seed=task["seed"],
         updates=len(updates),

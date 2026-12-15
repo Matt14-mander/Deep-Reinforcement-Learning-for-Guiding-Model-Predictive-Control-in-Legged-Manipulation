@@ -9,7 +9,20 @@ GROUPS = ("B1", "B2", "B3", "B4")
 TIMES = (2 + 40 / 3, 10.0, 2 + 40 / 9)
 
 
+BIASES = {"original": (1.5, 2.0), "weak": (0.2, 0.2), "zero": (0.0, 0.0)}
+
+
 class Policy(FeedbackPolicy):
+    def __init__(self, initialization="original"):
+        super().__init__()
+        self.set_bias(initialization)
+
+    @torch.no_grad()
+    def set_bias(self, name):
+        gait, period = BIASES[name]
+        self.actor[-1].bias[0] = gait
+        self.actor[-1].bias[3] = period
+
     def act(self, obs, deterministic=False):
         raise RuntimeError("Use Requests.begin and dispatch for event-aware rollouts")
 
@@ -70,7 +83,7 @@ class Requests:
                 )
             self.latent[sl, 3] = z
             actions[sl, 3] = z.tanh()
-            if i < 2:
+            if i % 4 < 2:
                 actions[sl, :3], self.latent[sl, :3] = cycle_sample(
                     model, obs[sl], self.streams[i][1], det
                 )
@@ -79,7 +92,7 @@ class Requests:
 
     def dispatch(self, row, actions):
         # Called inside CycleClock.prepare only after contact and finish checks.
-        if row < 6:
+        if row % 12 < 6:
             return
         if self.latent[row, 4]:
             raise RuntimeError("Duplicate cycle within policy interval")
@@ -95,7 +108,9 @@ class Requests:
         applied = (transition["identity"] == transition["applied_cycle_request"]).all(
             -1
         )
-        if not torch.equal(applied[6:], self.latent[6:, 4].bool()):
+        if not torch.equal(
+            applied.view(-1, 12)[:, 6:], self.latent[:, 4].reshape(-1, 12)[:, 6:].bool()
+        ):
             raise RuntimeError("Event and PPO mask disagree")
         if not torch.equal(
             transition["identity"][:, 0],

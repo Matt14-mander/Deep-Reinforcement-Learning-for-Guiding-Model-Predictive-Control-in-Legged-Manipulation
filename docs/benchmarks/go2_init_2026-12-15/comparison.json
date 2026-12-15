@@ -1,0 +1,893 @@
+{
+  "original": {
+    "initial_trot": 0.18242552380635635,
+    "initial_middle": 0.7869860421615985,
+    "training": {
+      "effective": 42,
+      "trot": 8,
+      "success": 12,
+      "failed": 0,
+      "timeouts": 0
+    },
+    "eval_arrivals": 12,
+    "eval_peak_mm": 4.9226251600851905,
+    "eval_mae_s": 5.407407407407407,
+    "eval_physical": true,
+    "groups": {
+      "B1": {
+        "eval_slots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "training": {
+          "samples": 240,
+          "requests": 240,
+          "effective": 11,
+          "trot": 3,
+          "success": 3,
+          "failed": 0,
+          "timeouts": 0
+        },
+        "probe": {
+          "mean_trot_probability": [
+            0.18827158212661743,
+            0.1880587935447693,
+            0.18790823221206665
+          ],
+          "fast_minus_slow_pp": -0.03633548691868782,
+          "fast_minus_slow_range_pp": [
+            -0.03650933504104614,
+            -0.03622323274612427
+          ],
+          "mean_fast_period_probability": [
+            0.10693910717964172,
+            0.10696230083703995,
+            0.1069786548614502
+          ],
+          "gait_switches": 0
+        },
+        "training_peak_mm": null,
+        "slot_histogram": [
+          0,
+          10,
+          1
+        ],
+        "evaluation": {
+          "arrivals": 3,
+          "failures": 0,
+          "timeouts": 0,
+          "physical_pass": true,
+          "time_mae_s": 5.407407407407407,
+          "mean_error_mm": 0.3829781214396159,
+          "peak_drift_mm": 4.9226251600851905,
+          "schedules": [
+            "crawl/crawl",
+            "crawl/crawl",
+            "crawl/crawl"
+          ],
+          "elapsed_s": [
+            16.0,
+            16.0,
+            16.0
+          ]
+        },
+        "always_crawl": true,
+        "always_middle": true
+      },
+      "B2": {
+        "eval_slots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "training": {
+          "samples": 240,
+          "requests": 240,
+          "effective": 11,
+          "trot": 3,
+          "success": 3,
+          "failed": 0,
+          "timeouts": 0
+        },
+        "probe": {
+          "mean_trot_probability": [
+            0.1814085692167282,
+            0.18142814934253693,
+            0.1814407855272293
+          ],
+          "fast_minus_slow_pp": 0.0032226245384663343,
+          "fast_minus_slow_range_pp": [
+            0.0029608607292175293,
+            0.003699958324432373
+          ],
+          "mean_fast_period_probability": [
+            0.10418979078531265,
+            0.10424995422363281,
+            0.1042931079864502
+          ],
+          "gait_switches": 0
+        },
+        "training_peak_mm": null,
+        "slot_histogram": [
+          0,
+          10,
+          1
+        ],
+        "evaluation": {
+          "arrivals": 3,
+          "failures": 0,
+          "timeouts": 0,
+          "physical_pass": true,
+          "time_mae_s": 5.407407407407407,
+          "mean_error_mm": 0.2776964505513509,
+          "peak_drift_mm": 4.91978240700101,
+          "schedules": [
+            "crawl/crawl",
+            "crawl/crawl",
+            "crawl/crawl"
+          ],
+          "elapsed_s": [
+            16.0,
+            16.0,
+            16.0
+          ]
+        },
+        "always_crawl": true,
+        "always_middle": true
+      },
+      "B3": {
+        "eval_slots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "training": {
+          "samples": 240,
+          "requests": 10,
+          "effective": 10,
+          "trot": 1,
+          "success": 3,
+          "failed": 0,
+          "timeouts": 0
+        },
+        "probe": {
+          "mean_trot_probability": [
+            0.18827275931835175,
+            0.18786704540252686,
+            0.18758858740329742
+          ],
+          "fast_minus_slow_pp": -0.06841620057821274,
+          "fast_minus_slow_range_pp": [
+            -0.06846189498901367,
+            -0.06836503744125366
+          ],
+          "mean_fast_period_probability": [
+            0.10365384817123413,
+            0.1036790981888771,
+            0.10370010137557983
+          ],
+          "gait_switches": 0
+        },
+        "training_peak_mm": null,
+        "slot_histogram": [
+          0,
+          8,
+          2
+        ],
+        "evaluation": {
+          "arrivals": 3,
+          "failures": 0,
+          "timeouts": 0,
+          "physical_pass": true,
+          "time_mae_s": 5.407407407407407,
+          "mean_error_mm": 0.3857596715291341,
+          "peak_drift_mm": 4.922395469056611,
+          "schedules": [
+            "crawl/crawl",
+            "crawl/crawl",
+            "crawl/crawl"
+          ],
+          "elapsed_s": [
+            16.0,
+            16.0,
+            16.0
+          ]
+        },
+        "always_crawl": true,
+        "always_middle": true
+      },
+      "B4": {
+        "eval_slots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "training": {
+          "samples": 240,
+          "requests": 10,
+          "effective": 10,
+          "trot": 1,
+          "success": 3,
+          "failed": 0,
+          "timeouts": 0
+        },
+        "probe": {
+          "mean_trot_probability": [
+            0.18835310637950897,
+            0.1880628615617752,
+            0.18786078691482544
+          ],
+          "fast_minus_slow_pp": -0.04923095181584358,
+          "fast_minus_slow_range_pp": [
+            -0.0493466854095459,
+            -0.0491410493850708
+          ],
+          "mean_fast_period_probability": [
+            0.1031138002872467,
+            0.10317640751600266,
+            0.1032230332493782
+          ],
+          "gait_switches": 0
+        },
+        "training_peak_mm": null,
+        "slot_histogram": [
+          0,
+          8,
+          2
+        ],
+        "evaluation": {
+          "arrivals": 3,
+          "failures": 0,
+          "timeouts": 0,
+          "physical_pass": true,
+          "time_mae_s": 5.407407407407407,
+          "mean_error_mm": 0.38230260213216144,
+          "peak_drift_mm": 4.922073308029722,
+          "schedules": [
+            "crawl/crawl",
+            "crawl/crawl",
+            "crawl/crawl"
+          ],
+          "elapsed_s": [
+            16.0,
+            16.0,
+            16.0
+          ]
+        },
+        "always_crawl": true,
+        "always_middle": true
+      }
+    }
+  },
+  "weak": {
+    "initial_trot": 0.45016600268752216,
+    "initial_middle": 0.3791524530939888,
+    "training": {
+      "effective": 50,
+      "trot": 22,
+      "success": 14,
+      "failed": 0,
+      "timeouts": 0
+    },
+    "eval_arrivals": 12,
+    "eval_peak_mm": 4.92312746793932,
+    "eval_mae_s": 5.407407407407407,
+    "eval_physical": true,
+    "groups": {
+      "B1": {
+        "eval_slots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "training": {
+          "samples": 240,
+          "requests": 240,
+          "effective": 14,
+          "trot": 9,
+          "success": 4,
+          "failed": 0,
+          "timeouts": 0
+        },
+        "probe": {
+          "mean_trot_probability": [
+            0.453930139541626,
+            0.45394766330718994,
+            0.45395269989967346
+          ],
+          "fast_minus_slow_pp": 0.0022590160369873047,
+          "fast_minus_slow_range_pp": [
+            0.0021845102310180664,
+            0.0023126602172851562
+          ],
+          "mean_fast_period_probability": [
+            0.3082364499568939,
+            0.3081571161746979,
+            0.3081069886684418
+          ],
+          "gait_switches": 0
+        },
+        "training_peak_mm": 5.651586055755615,
+        "slot_histogram": [
+          3,
+          7,
+          4
+        ],
+        "evaluation": {
+          "arrivals": 3,
+          "failures": 0,
+          "timeouts": 0,
+          "physical_pass": true,
+          "time_mae_s": 5.407407407407407,
+          "mean_error_mm": 0.355838139851888,
+          "peak_drift_mm": 4.92312746793932,
+          "schedules": [
+            "crawl/crawl",
+            "crawl/crawl",
+            "crawl/crawl"
+          ],
+          "elapsed_s": [
+            16.0,
+            16.0,
+            16.0
+          ]
+        },
+        "always_crawl": true,
+        "always_middle": true
+      },
+      "B2": {
+        "eval_slots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "training": {
+          "samples": 240,
+          "requests": 240,
+          "effective": 14,
+          "trot": 9,
+          "success": 4,
+          "failed": 0,
+          "timeouts": 0
+        },
+        "probe": {
+          "mean_trot_probability": [
+            0.4595307409763336,
+            0.4593616724014282,
+            0.4592351019382477
+          ],
+          "fast_minus_slow_pp": -0.02956489659845829,
+          "fast_minus_slow_range_pp": [
+            -0.029930472373962402,
+            -0.029355287551879883
+          ],
+          "mean_fast_period_probability": [
+            0.3069020211696625,
+            0.3069612681865692,
+            0.3070068061351776
+          ],
+          "gait_switches": 0
+        },
+        "training_peak_mm": 5.641576766967773,
+        "slot_histogram": [
+          3,
+          7,
+          4
+        ],
+        "evaluation": {
+          "arrivals": 3,
+          "failures": 0,
+          "timeouts": 0,
+          "physical_pass": true,
+          "time_mae_s": 5.407407407407407,
+          "mean_error_mm": 0.3836536407470703,
+          "peak_drift_mm": 4.922822200421192,
+          "schedules": [
+            "crawl/crawl",
+            "crawl/crawl",
+            "crawl/crawl"
+          ],
+          "elapsed_s": [
+            16.0,
+            16.0,
+            16.0
+          ]
+        },
+        "always_crawl": true,
+        "always_middle": true
+      },
+      "B3": {
+        "eval_slots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "training": {
+          "samples": 240,
+          "requests": 11,
+          "effective": 11,
+          "trot": 2,
+          "success": 3,
+          "failed": 0,
+          "timeouts": 0
+        },
+        "probe": {
+          "mean_trot_probability": [
+            0.4596617519855499,
+            0.45912304520606995,
+            0.45875024795532227
+          ],
+          "fast_minus_slow_pp": -0.09114941209554672,
+          "fast_minus_slow_range_pp": [
+            -0.09136199951171875,
+            -0.09097158908843994
+          ],
+          "mean_fast_period_probability": [
+            0.3186371922492981,
+            0.31808310747146606,
+            0.31770244240760803
+          ],
+          "gait_switches": 0
+        },
+        "training_peak_mm": 5.198899269104004,
+        "slot_histogram": [
+          0,
+          5,
+          6
+        ],
+        "evaluation": {
+          "arrivals": 3,
+          "failures": 0,
+          "timeouts": 0,
+          "physical_pass": true,
+          "time_mae_s": 5.407407407407407,
+          "mean_error_mm": 0.3819449742635091,
+          "peak_drift_mm": 4.921485464023935,
+          "schedules": [
+            "crawl/crawl",
+            "crawl/crawl",
+            "crawl/crawl"
+          ],
+          "elapsed_s": [
+            16.0,
+            16.0,
+            16.0
+          ]
+        },
+        "always_crawl": true,
+        "always_middle": true
+      },
+      "B4": {
+        "eval_slots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "training": {
+          "samples": 240,
+          "requests": 11,
+          "effective": 11,
+          "trot": 2,
+          "success": 3,
+          "failed": 0,
+          "timeouts": 0
+        },
+        "probe": {
+          "mean_trot_probability": [
+            0.45983031392097473,
+            0.4593633711338043,
+            0.45903798937797546
+          ],
+          "fast_minus_slow_pp": -0.07923543453216553,
+          "fast_minus_slow_range_pp": [
+            -0.0794827938079834,
+            -0.07907450199127197
+          ],
+          "mean_fast_period_probability": [
+            0.3067750632762909,
+            0.3069523274898529,
+            0.30707624554634094
+          ],
+          "gait_switches": 0
+        },
+        "training_peak_mm": 5.1990275382995605,
+        "slot_histogram": [
+          0,
+          5,
+          6
+        ],
+        "evaluation": {
+          "arrivals": 3,
+          "failures": 0,
+          "timeouts": 0,
+          "physical_pass": true,
+          "time_mae_s": 5.407407407407407,
+          "mean_error_mm": 0.38152774175008136,
+          "peak_drift_mm": 4.920556746074382,
+          "schedules": [
+            "crawl/crawl",
+            "crawl/crawl",
+            "crawl/crawl"
+          ],
+          "elapsed_s": [
+            16.0,
+            16.0,
+            16.0
+          ]
+        },
+        "always_crawl": true,
+        "always_middle": true
+      }
+    }
+  },
+  "zero": {
+    "initial_trot": 0.5,
+    "initial_middle": 0.3333333333333333,
+    "training": {
+      "effective": 50,
+      "trot": 28,
+      "success": 18,
+      "failed": 0,
+      "timeouts": 0
+    },
+    "eval_arrivals": 12,
+    "eval_peak_mm": 3.671616401180845,
+    "eval_mae_s": 4.236111111111111,
+    "eval_physical": true,
+    "groups": {
+      "B1": {
+        "eval_slots": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "training": {
+          "samples": 240,
+          "requests": 240,
+          "effective": 14,
+          "trot": 10,
+          "success": 5,
+          "failed": 0,
+          "timeouts": 0
+        },
+        "probe": {
+          "mean_trot_probability": [
+            0.5050392746925354,
+            0.5050191879272461,
+            0.5049982666969299
+          ],
+          "fast_minus_slow_pp": -0.004102786537259817,
+          "fast_minus_slow_range_pp": [
+            -0.004231929779052734,
+            -0.003892183303833008
+          ],
+          "mean_fast_period_probability": [
+            0.33143606781959534,
+            0.33125901222229004,
+            0.3311420679092407
+          ],
+          "gait_switches": 0
+        },
+        "training_peak_mm": 5.306571006774902,
+        "slot_histogram": [
+          4,
+          6,
+          4
+        ],
+        "evaluation": {
+          "arrivals": 3,
+          "failures": 0,
+          "timeouts": 0,
+          "physical_pass": true,
+          "time_mae_s": 4.212962962962963,
+          "mean_error_mm": 0.985720157623291,
+          "peak_drift_mm": 3.1490169357198723,
+          "schedules": [
+            "trot/trot",
+            "trot/trot",
+            "trot/trot"
+          ],
+          "elapsed_s": [
+            7.25,
+            6.25,
+            7.25
+          ]
+        },
+        "always_crawl": false,
+        "always_middle": false
+      },
+      "B2": {
+        "eval_slots": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "training": {
+          "samples": 240,
+          "requests": 240,
+          "effective": 14,
+          "trot": 10,
+          "success": 5,
+          "failed": 0,
+          "timeouts": 0
+        },
+        "probe": {
+          "mean_trot_probability": [
+            0.5088932514190674,
+            0.5088716149330139,
+            0.5088444352149963
+          ],
+          "fast_minus_slow_pp": -0.004885593894869089,
+          "fast_minus_slow_range_pp": [
+            -0.005692243576049805,
+            -0.0044345855712890625
+          ],
+          "mean_fast_period_probability": [
+            0.3297649621963501,
+            0.3297756612300873,
+            0.329787015914917
+          ],
+          "gait_switches": 0
+        },
+        "training_peak_mm": 5.306946754455566,
+        "slot_histogram": [
+          4,
+          6,
+          4
+        ],
+        "evaluation": {
+          "arrivals": 3,
+          "failures": 0,
+          "timeouts": 0,
+          "physical_pass": true,
+          "time_mae_s": 4.342592592592593,
+          "mean_error_mm": 0.604389508565267,
+          "peak_drift_mm": 3.158148794999302,
+          "schedules": [
+            "trot/trot",
+            "trot/trot",
+            "trot/trot"
+          ],
+          "elapsed_s": [
+            6.25,
+            6.25,
+            6.25
+          ]
+        },
+        "always_crawl": false,
+        "always_middle": false
+      },
+      "B3": {
+        "eval_slots": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "training": {
+          "samples": 240,
+          "requests": 11,
+          "effective": 11,
+          "trot": 4,
+          "success": 4,
+          "failed": 0,
+          "timeouts": 0
+        },
+        "probe": {
+          "mean_trot_probability": [
+            0.5092453360557556,
+            0.508775532245636,
+            0.5084494352340698
+          ],
+          "fast_minus_slow_pp": -0.07958611100912094,
+          "fast_minus_slow_range_pp": [
+            -0.07999539375305176,
+            -0.07929205894470215
+          ],
+          "mean_fast_period_probability": [
+            0.3382819592952728,
+            0.3378155529499054,
+            0.3374974727630615
+          ],
+          "gait_switches": 0
+        },
+        "training_peak_mm": 5.199558258056641,
+        "slot_histogram": [
+          1,
+          3,
+          7
+        ],
+        "evaluation": {
+          "arrivals": 3,
+          "failures": 0,
+          "timeouts": 0,
+          "physical_pass": true,
+          "time_mae_s": 4.5092592592592595,
+          "mean_error_mm": 1.0989888509114583,
+          "peak_drift_mm": 3.671616401180845,
+          "schedules": [
+            "trot/trot",
+            "trot/trot",
+            "trot/trot"
+          ],
+          "elapsed_s": [
+            6.0,
+            6.0,
+            6.25
+          ]
+        },
+        "always_crawl": false,
+        "always_middle": false
+      },
+      "B4": {
+        "eval_slots": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "training": {
+          "samples": 240,
+          "requests": 11,
+          "effective": 11,
+          "trot": 4,
+          "success": 4,
+          "failed": 0,
+          "timeouts": 0
+        },
+        "probe": {
+          "mean_trot_probability": [
+            0.5091254711151123,
+            0.508720338344574,
+            0.5084380507469177
+          ],
+          "fast_minus_slow_pp": -0.06874600797891617,
+          "fast_minus_slow_range_pp": [
+            -0.06957650184631348,
+            -0.06826519966125488
+          ],
+          "mean_fast_period_probability": [
+            0.32479265332221985,
+            0.32516494393348694,
+            0.3254254162311554
+          ],
+          "gait_switches": 0
+        },
+        "training_peak_mm": 5.19757604598999,
+        "slot_histogram": [
+          1,
+          3,
+          7
+        ],
+        "evaluation": {
+          "arrivals": 3,
+          "failures": 0,
+          "timeouts": 0,
+          "physical_pass": true,
+          "time_mae_s": 3.8796296296296298,
+          "mean_error_mm": 1.1920515696207683,
+          "peak_drift_mm": 2.436328323046506,
+          "schedules": [
+            "trot/trot",
+            "trot/trot",
+            "trot/trot"
+          ],
+          "elapsed_s": [
+            7.25,
+            7.25,
+            7.25
+          ]
+        },
+        "always_crawl": false,
+        "always_middle": false
+      }
+    }
+  }
+}
