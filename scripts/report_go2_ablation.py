@@ -17,7 +17,7 @@ def read(file):
     return data
 
 
-def summarize(folder):
+def summarize(folder, milestone=None):
     task = read(folder / "task.json")
     variants = task.get("initializations", {})
     groups = (
@@ -32,6 +32,10 @@ def summarize(folder):
     updates = sorted(
         folder.glob("update_*.json"), key=lambda p: int(p.stem.split("_")[1])
     )
+    if milestone is not None:
+        if not 1<=milestone<=len(updates):
+            raise ValueError("Requested update not completed")
+        updates=updates[:milestone]
     if not updates:
         raise ValueError("No completed updates")
     paired = {}
@@ -86,10 +90,10 @@ def summarize(folder):
                 counts[g][k] += (
                     sum(e["action"][0] > 0 for e in ev) if k == "trot" else s[k]
                 )
-    rows = read(folder / "evaluation.json")
+    rows = read(folder / ("evaluation.json" if milestone is None else f"evaluation_{milestone}.json"))
     if len(rows) != 3 * len(groups):
         raise ValueError("Incomplete evaluation")
-    if (folder / "evaluated_iteration.json").exists() and read(
+    if milestone is None and (folder / "evaluated_iteration.json").exists() and read(
         folder / "evaluated_iteration.json"
     )["iteration"] != len(updates):
         raise ValueError("Evaluation and updates disagree")

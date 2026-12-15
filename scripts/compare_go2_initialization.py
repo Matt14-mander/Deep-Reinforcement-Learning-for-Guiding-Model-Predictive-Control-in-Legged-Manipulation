@@ -14,7 +14,7 @@ ORIGINAL = Path(__file__).resolve().parents[1] / "docs/benchmarks/go2_b1b4_2026-
 
 
 @torch.no_grad()
-def command_probe(folder, key):
+def command_probe(folder, key, iteration=1):
     # Matched pre-decision states from three previously recorded 40 mm rows.
     sample = ORIGINAL.parent / "go2_reward_audit_2026-12-15/sample/transitions.pt"
     batch = torch.load(sample, map_location="cpu", weights_only=True)
@@ -26,7 +26,7 @@ def command_probe(folder, key):
     obs[:, 1] = ((torch.tensor(TIMES) - 1) / 10).repeat_interleave(len(x))
     policy = Policy()
     policy.load_state_dict(
-        torch.load(folder / f"{key}_0001.pt", map_location="cpu", weights_only=True)[
+        torch.load(folder / f"{key}_{iteration:04d}.pt", map_location="cpu", weights_only=True)[
             "policy"
         ]
     )

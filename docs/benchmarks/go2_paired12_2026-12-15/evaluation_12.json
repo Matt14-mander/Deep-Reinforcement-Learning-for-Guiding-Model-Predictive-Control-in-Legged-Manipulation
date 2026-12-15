@@ -1,0 +1,530 @@
+[
+  {
+    "group": "weak_B1",
+    "target": 15.333333333333334,
+    "elapsed": 16.0,
+    "time_error": 0.6666666666666661,
+    "dx_mm": 39.55197334289551,
+    "error_mm": 0.4480266571044922,
+    "drift_mm": 4.918189637122088,
+    "stable": 60,
+    "min_load": 36.5877571105957,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "crawl",
+      "crawl"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "weak_B1",
+    "target": 10.0,
+    "elapsed": 16.0,
+    "time_error": 6.0,
+    "dx_mm": 39.55531120300293,
+    "error_mm": 0.4446887969970703,
+    "drift_mm": 4.922862150381411,
+    "stable": 60,
+    "min_load": 36.58687210083008,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "crawl",
+      "crawl"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "weak_B1",
+    "target": 6.444444444444445,
+    "elapsed": 16.0,
+    "time_error": 9.555555555555555,
+    "dx_mm": 39.56747055053711,
+    "error_mm": 0.4325294494628906,
+    "drift_mm": 4.918879308970866,
+    "stable": 60,
+    "min_load": 36.588401794433594,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "crawl",
+      "crawl"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "weak_B2",
+    "target": 15.333333333333334,
+    "elapsed": 16.0,
+    "time_error": 0.6666666666666661,
+    "dx_mm": 39.695024490356445,
+    "error_mm": 0.3049755096435547,
+    "drift_mm": 4.922002401571824,
+    "stable": 60,
+    "min_load": 36.58657455444336,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "crawl",
+      "crawl"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "weak_B2",
+    "target": 10.0,
+    "elapsed": 16.0,
+    "time_error": 6.0,
+    "dx_mm": 39.69752788543701,
+    "error_mm": 0.3024721145629883,
+    "drift_mm": 4.916263276892203,
+    "stable": 60,
+    "min_load": 36.58662414550781,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "crawl",
+      "crawl"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "weak_B2",
+    "target": 6.444444444444445,
+    "elapsed": 16.0,
+    "time_error": 9.555555555555555,
+    "dx_mm": 39.67916965484619,
+    "error_mm": 0.3208303451538086,
+    "drift_mm": 4.914571177650698,
+    "stable": 60,
+    "min_load": 36.58537673950195,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "crawl",
+      "crawl"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "weak_B3",
+    "target": 15.333333333333334,
+    "elapsed": 6.25,
+    "time_error": 9.083333333333334,
+    "dx_mm": 39.02781009674072,
+    "error_mm": 0.9721899032592773,
+    "drift_mm": 3.1164031623635413,
+    "stable": 53,
+    "min_load": 36.70747375488281,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "weak_B3",
+    "target": 10.0,
+    "elapsed": 6.25,
+    "time_error": 3.75,
+    "dx_mm": 39.0164852142334,
+    "error_mm": 0.9835147857666016,
+    "drift_mm": 3.117408758605146,
+    "stable": 53,
+    "min_load": 36.700992584228516,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "weak_B3",
+    "target": 6.444444444444445,
+    "elapsed": 6.25,
+    "time_error": 0.19444444444444464,
+    "dx_mm": 39.069414138793945,
+    "error_mm": 0.9305858612060547,
+    "drift_mm": 3.120415901512613,
+    "stable": 53,
+    "min_load": 36.70970153808594,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "weak_B4",
+    "target": 15.333333333333334,
+    "elapsed": 6.25,
+    "time_error": 9.083333333333334,
+    "dx_mm": 39.4284725189209,
+    "error_mm": 0.5715274810791016,
+    "drift_mm": 3.135500446985739,
+    "stable": 53,
+    "min_load": 36.69620895385742,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "weak_B4",
+    "target": 10.0,
+    "elapsed": 6.25,
+    "time_error": 3.75,
+    "dx_mm": 39.42793607711792,
+    "error_mm": 0.5720639228820801,
+    "drift_mm": 3.136483671411812,
+    "stable": 53,
+    "min_load": 36.69775390625,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "weak_B4",
+    "target": 6.444444444444445,
+    "elapsed": 6.25,
+    "time_error": 0.19444444444444464,
+    "dx_mm": 39.422810077667236,
+    "error_mm": 0.5771899223327637,
+    "drift_mm": 3.1347887479776597,
+    "stable": 53,
+    "min_load": 36.69633865356445,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "zero_B1",
+    "target": 15.333333333333334,
+    "elapsed": 6.25,
+    "time_error": 9.083333333333334,
+    "dx_mm": 39.15613889694214,
+    "error_mm": 0.8438611030578613,
+    "drift_mm": 3.140948742296121,
+    "stable": 53,
+    "min_load": 36.70124816894531,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "zero_B1",
+    "target": 10.0,
+    "elapsed": 6.25,
+    "time_error": 3.75,
+    "dx_mm": 39.18415307998657,
+    "error_mm": 0.8158469200134277,
+    "drift_mm": 3.142461963849792,
+    "stable": 53,
+    "min_load": 36.713191986083984,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "zero_B1",
+    "target": 6.444444444444445,
+    "elapsed": 6.25,
+    "time_error": 0.19444444444444464,
+    "dx_mm": 39.177656173706055,
+    "error_mm": 0.8223438262939453,
+    "drift_mm": 3.14316139397563,
+    "stable": 53,
+    "min_load": 36.70346450805664,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "zero_B2",
+    "target": 15.333333333333334,
+    "elapsed": 6.25,
+    "time_error": 9.083333333333334,
+    "dx_mm": 39.273083209991455,
+    "error_mm": 0.7269167900085449,
+    "drift_mm": 3.156396481712387,
+    "stable": 53,
+    "min_load": 36.70215606689453,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "zero_B2",
+    "target": 10.0,
+    "elapsed": 6.25,
+    "time_error": 3.75,
+    "dx_mm": 39.27147388458252,
+    "error_mm": 0.7285261154174805,
+    "drift_mm": 3.1535897360607255,
+    "stable": 53,
+    "min_load": 36.711177825927734,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "zero_B2",
+    "target": 6.444444444444445,
+    "elapsed": 6.25,
+    "time_error": 0.19444444444444464,
+    "dx_mm": 39.250731468200684,
+    "error_mm": 0.7492685317993164,
+    "drift_mm": 3.155423366859811,
+    "stable": 53,
+    "min_load": 36.70207977294922,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "zero_B3",
+    "target": 15.333333333333334,
+    "elapsed": 6.0,
+    "time_error": 9.333333333333334,
+    "dx_mm": 38.674235343933105,
+    "error_mm": 1.3257646560668945,
+    "drift_mm": 3.6714043200010265,
+    "stable": 58,
+    "min_load": 36.537532806396484,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      2,
+      2
+    ]
+  },
+  {
+    "group": "zero_B3",
+    "target": 10.0,
+    "elapsed": 6.0,
+    "time_error": 4.0,
+    "dx_mm": 38.66171836853027,
+    "error_mm": 1.3382816314697266,
+    "drift_mm": 3.6690586251421213,
+    "stable": 58,
+    "min_load": 36.534549713134766,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      2,
+      2
+    ]
+  },
+  {
+    "group": "zero_B3",
+    "target": 6.444444444444445,
+    "elapsed": 6.0,
+    "time_error": 0.44444444444444464,
+    "dx_mm": 38.67197036743164,
+    "error_mm": 1.3280296325683594,
+    "drift_mm": 3.6777117889197144,
+    "stable": 58,
+    "min_load": 36.53645324707031,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      2,
+      2
+    ]
+  },
+  {
+    "group": "zero_B4",
+    "target": 15.333333333333334,
+    "elapsed": 6.25,
+    "time_error": 9.083333333333334,
+    "dx_mm": 39.50977325439453,
+    "error_mm": 0.49022674560546875,
+    "drift_mm": 3.122557751183769,
+    "stable": 53,
+    "min_load": 36.71058654785156,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "zero_B4",
+    "target": 10.0,
+    "elapsed": 6.25,
+    "time_error": 3.75,
+    "dx_mm": 39.49928283691406,
+    "error_mm": 0.5007171630859375,
+    "drift_mm": 3.1234187666376054,
+    "stable": 53,
+    "min_load": 36.713165283203125,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  },
+  {
+    "group": "zero_B4",
+    "target": 6.444444444444445,
+    "elapsed": 6.25,
+    "time_error": 0.19444444444444464,
+    "dx_mm": 39.49546813964844,
+    "error_mm": 0.5045318603515625,
+    "drift_mm": 3.125541327915598,
+    "stable": 53,
+    "min_load": 36.71371841430664,
+    "success": true,
+    "failed": false,
+    "timeout": false,
+    "gaits": [
+      "trot",
+      "trot"
+    ],
+    "slots": [
+      1,
+      1
+    ]
+  }
+]

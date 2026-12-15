@@ -26,6 +26,8 @@ def run(args):
     from RL_Bezier_MPC.envs import Go2AugMPCEnv, Go2AugMPCEnvCfg
     from RL_Bezier_MPC.envs.go2_feedback import generalized_advantage
 
+    if args.milestone and not args.evaluate:
+        raise ValueError("--milestone requires --evaluate")
     if args.steps < 8 or args.updates < 1:
         raise ValueError("Invalid budget")
     if not args.evaluate:
@@ -98,7 +100,10 @@ def run(args):
                 json.dumps(task)
             ):
                 raise ValueError("Task mismatch")
-            if (args.output / f"update_{args.updates+1}.json").exists():
+            if (
+                not args.milestone
+                and (args.output / f"update_{args.updates+1}.json").exists()
+            ):
                 raise ValueError("Evaluate the final update in this run directory")
             if not (args.output / f"update_{args.updates}.json").exists():
                 raise ValueError("Missing completed update")
@@ -127,6 +132,10 @@ def run(args):
         torch.testing.assert_close(
             obs[:, 1] * 10, torch.tensor(TIMES, device=dev).repeat(len(GROUPS))
         )
+        if args.evaluate and args.milestone:
+            save_json(
+                args.output / f"initial_{args.updates}.json", initial.cpu().tolist()
+            )
         events = []
 
         def step(obs, det, index):
@@ -338,6 +347,21 @@ def run(args):
                     print("evaluation", k + 1, len(results), flush=True)
                 if len(results) == count:
                     break
+        if args.milestone:
+            save_json(
+                args.output / f"decisions_{args.updates}.json",
+                [
+                    e
+                    for e in events
+                    if e["step"] < round(results[e["row"]]["elapsed"] / env.step_dt)
+                ],
+            )
+            save_json(
+                args.output / f"evaluation_{args.updates}.json",
+                [results[i] for i in range(count)],
+            )
+            print("COMPLETE: milestone", args.updates, flush=True)
+            return
         save_json(args.output / "evaluation.json", [results[i] for i in range(count)])
         save_json(
             args.output / "evaluated_iteration.json", dict(iteration=args.updates)
@@ -354,6 +378,11 @@ if __name__ == "__main__":
         "--init", nargs="+", choices=["original", "weak", "zero"], default=["original"]
     )
     p.add_argument("--evaluate", action="store_true")
+    p.add_argument(
+        "--milestone",
+        action="store_true",
+        help="Evaluate --updates checkpoint in isolation without changing final evaluation",
+    )
     p.add_argument("--seed", type=int, default=37)
     p.add_argument("--steps", type=int, default=80)
     p.add_argument("--updates", type=int, default=1)
