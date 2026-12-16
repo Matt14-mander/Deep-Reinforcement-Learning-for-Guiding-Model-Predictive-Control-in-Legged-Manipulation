@@ -1,0 +1,632 @@
+{
+  "B4": {
+    "samples": 2880,
+    "events": 151,
+    "cuts": 47,
+    "episodes": 52,
+    "updates": [
+      {
+        "iteration": 1,
+        "gait_alignment": 0.003973729535696786,
+        "slot_alignment": 0.005211407992996719,
+        "delta": 0.009457409381866455,
+        "dot": 0.0003797435201704502,
+        "positive": 2,
+        "events": 11,
+        "successes": 4,
+        "episodes": 4
+      },
+      {
+        "iteration": 2,
+        "gait_alignment": 0.006420786133407263,
+        "slot_alignment": -0.0002742290921922782,
+        "delta": 0.009813308715820312,
+        "dot": 0.0002966457686852664,
+        "positive": 3,
+        "events": 13,
+        "successes": 5,
+        "episodes": 5
+      },
+      {
+        "iteration": 3,
+        "gait_alignment": 0.002644374659269579,
+        "slot_alignment": 0.0005875052185762606,
+        "delta": 0.00827169418334961,
+        "dot": 0.0001760958111844957,
+        "positive": 4,
+        "events": 14,
+        "successes": 5,
+        "episodes": 5
+      },
+      {
+        "iteration": 4,
+        "gait_alignment": 0.0001546235713636682,
+        "slot_alignment": 0.0009252696498979358,
+        "delta": 0.007218539714813232,
+        "dot": 5.350202263798565e-05,
+        "positive": 3,
+        "events": 13,
+        "successes": 4,
+        "episodes": 4
+      },
+      {
+        "iteration": 5,
+        "gait_alignment": 0.0021644362300056036,
+        "slot_alignment": 0.002425293864441232,
+        "delta": 0.006788372993469238,
+        "dot": 0.00021318363724276423,
+        "positive": 2,
+        "events": 13,
+        "successes": 4,
+        "episodes": 4
+      },
+      {
+        "iteration": 6,
+        "gait_alignment": 0.004964417239830237,
+        "slot_alignment": 0.0018407964591814739,
+        "delta": 0.009114086627960205,
+        "dot": 0.000287042697891593,
+        "positive": 2,
+        "events": 11,
+        "successes": 4,
+        "episodes": 4
+      },
+      {
+        "iteration": 7,
+        "gait_alignment": 0.004831939757425777,
+        "slot_alignment": 0.00027276347599308477,
+        "delta": 0.009524941444396973,
+        "dot": 0.0003100387693848461,
+        "positive": 4,
+        "events": 14,
+        "successes": 5,
+        "episodes": 5
+      },
+      {
+        "iteration": 8,
+        "gait_alignment": 0.013143822646679917,
+        "slot_alignment": 0.0051776389814179695,
+        "delta": 0.010497987270355225,
+        "dot": 0.0009222951484844089,
+        "positive": 4,
+        "events": 12,
+        "successes": 3,
+        "episodes": 3
+      },
+      {
+        "iteration": 9,
+        "gait_alignment": 0.0031821021177187206,
+        "slot_alignment": 0.0018462299987946262,
+        "delta": 0.010234951972961426,
+        "dot": 0.0002445537247695029,
+        "positive": 2,
+        "events": 12,
+        "successes": 4,
+        "episodes": 4
+      },
+      {
+        "iteration": 10,
+        "gait_alignment": 0.0037415379280476735,
+        "slot_alignment": 0.002211837230458886,
+        "delta": 0.010638266801834106,
+        "dot": 0.0002965825842693448,
+        "positive": 2,
+        "events": 13,
+        "successes": 5,
+        "episodes": 5
+      },
+      {
+        "iteration": 11,
+        "gait_alignment": 0.0006967816957728168,
+        "slot_alignment": 0.0011146117053079053,
+        "delta": 0.009553104639053345,
+        "dot": 9.379810217069462e-05,
+        "positive": 2,
+        "events": 14,
+        "successes": 5,
+        "episodes": 5
+      },
+      {
+        "iteration": 12,
+        "gait_alignment": 0.002138968196569575,
+        "slot_alignment": 0.0015729532397943896,
+        "delta": 0.007234692573547363,
+        "dot": 0.00015004085435066372,
+        "positive": 1,
+        "events": 11,
+        "successes": 4,
+        "episodes": 4
+      }
+    ],
+    "evaluation": {
+      "1": {
+        "physical": true,
+        "seconds": [
+          7.25,
+          7.25,
+          7.25
+        ],
+        "ordered": false,
+        "schedules": [
+          "T0T0",
+          "T0T0",
+          "T0T0"
+        ],
+        "mae": 3.879629453023275,
+        "max_error_mm": 1.1927270889282227,
+        "max_drift_mm": 2.4380167826368595
+      },
+      "4": {
+        "physical": true,
+        "seconds": [
+          6.25,
+          6.25,
+          6.25
+        ],
+        "ordered": false,
+        "schedules": [
+          "T1T1",
+          "T1T1",
+          "T1T1"
+        ],
+        "mae": 4.342592557271321,
+        "max_error_mm": 0.6412649154663086,
+        "max_drift_mm": 3.138689453323466
+      },
+      "8": {
+        "physical": true,
+        "seconds": [
+          6.25,
+          6.25,
+          6.25
+        ],
+        "ordered": false,
+        "schedules": [
+          "T1T1",
+          "T1T1",
+          "T1T1"
+        ],
+        "mae": 4.342592557271321,
+        "max_error_mm": 0.5897665023803711,
+        "max_drift_mm": 3.1453967278758697
+      },
+      "12": {
+        "physical": true,
+        "seconds": [
+          6.25,
+          6.25,
+          6.25
+        ],
+        "ordered": false,
+        "schedules": [
+          "T1T1",
+          "T1T1",
+          "T1T1"
+        ],
+        "mae": 4.342592557271321,
+        "max_error_mm": 0.5323076248168945,
+        "max_drift_mm": 3.1461622092367882
+      }
+    }
+  },
+  "B5": {
+    "samples": 2880,
+    "events": 147,
+    "cuts": 51,
+    "episodes": 48,
+    "updates": [
+      {
+        "iteration": 1,
+        "gait_alignment": 0.0038072201595159704,
+        "slot_alignment": 0.011992029961726665,
+        "delta": 0.008118808269500732,
+        "dot": 0.0006836504908278584,
+        "positive": 8,
+        "events": 11,
+        "successes": 4,
+        "episodes": 4
+      },
+      {
+        "iteration": 2,
+        "gait_alignment": 0.006054864259319577,
+        "slot_alignment": 0.0064792329022444655,
+        "delta": 0.0075095295906066895,
+        "dot": 0.0006168711115606129,
+        "positive": 6,
+        "events": 13,
+        "successes": 4,
+        "episodes": 4
+      },
+      {
+        "iteration": 3,
+        "gait_alignment": 0.0033040139029292754,
+        "slot_alignment": 0.0033653381053961235,
+        "delta": 0.008275091648101807,
+        "dot": 0.00035761043545790017,
+        "positive": 7,
+        "events": 14,
+        "successes": 5,
+        "episodes": 5
+      },
+      {
+        "iteration": 4,
+        "gait_alignment": 0.0005777597739562803,
+        "slot_alignment": 0.0038516966883824864,
+        "delta": 0.007052183151245117,
+        "dot": 0.00024034779926296324,
+        "positive": 4,
+        "events": 13,
+        "successes": 4,
+        "episodes": 4
+      },
+      {
+        "iteration": 5,
+        "gait_alignment": 0.004926244735832482,
+        "slot_alignment": 0.001185607568092802,
+        "delta": 0.007918715476989746,
+        "dot": 0.00028026531799696386,
+        "positive": 6,
+        "events": 13,
+        "successes": 4,
+        "episodes": 4
+      },
+      {
+        "iteration": 6,
+        "gait_alignment": 0.0034307810197865586,
+        "slot_alignment": 0.00491594617764865,
+        "delta": 0.009583324193954468,
+        "dot": 0.00034832206438295543,
+        "positive": 6,
+        "events": 11,
+        "successes": 3,
+        "episodes": 3
+      },
+      {
+        "iteration": 7,
+        "gait_alignment": 0.007465016510004401,
+        "slot_alignment": 0.0018357267845839655,
+        "delta": 0.010469019412994385,
+        "dot": 0.0005046498263254762,
+        "positive": 8,
+        "events": 14,
+        "successes": 5,
+        "episodes": 5
+      },
+      {
+        "iteration": 8,
+        "gait_alignment": 0.022902604174267892,
+        "slot_alignment": 0.0017789960143918865,
+        "delta": 0.011824548244476318,
+        "dot": 0.0011696151923388243,
+        "positive": 6,
+        "events": 12,
+        "successes": 3,
+        "episodes": 3
+      },
+      {
+        "iteration": 9,
+        "gait_alignment": -0.0029971858786672825,
+        "slot_alignment": 0.00485654146227937,
+        "delta": 0.0076329708099365234,
+        "dot": 7.396832370432094e-05,
+        "positive": 4,
+        "events": 12,
+        "successes": 3,
+        "episodes": 3
+      },
+      {
+        "iteration": 10,
+        "gait_alignment": 0.002705231093118014,
+        "slot_alignment": 0.0038044358064596136,
+        "delta": 0.005181729793548584,
+        "dot": 0.00032169793848879635,
+        "positive": 4,
+        "events": 12,
+        "successes": 5,
+        "episodes": 5
+      },
+      {
+        "iteration": 11,
+        "gait_alignment": 0.00893887023416132,
+        "slot_alignment": -0.0006495669275843332,
+        "delta": 0.006148040294647217,
+        "dot": 0.00042054441291838884,
+        "positive": 8,
+        "events": 12,
+        "successes": 5,
+        "episodes": 5
+      },
+      {
+        "iteration": 12,
+        "gait_alignment": -0.002757019721481224,
+        "slot_alignment": 0.0003929827131827149,
+        "delta": 0.002283424139022827,
+        "dot": -0.00012135082943132147,
+        "positive": 4,
+        "events": 10,
+        "successes": 3,
+        "episodes": 3
+      }
+    ],
+    "evaluation": {
+      "1": {
+        "physical": true,
+        "seconds": [
+          13.75,
+          13.75,
+          13.75
+        ],
+        "ordered": false,
+        "schedules": [
+          "C2C2",
+          "C2C2",
+          "C2C2"
+        ],
+        "mae": 4.212962786356608,
+        "max_error_mm": 0.33135056495666504,
+        "max_drift_mm": 4.971213209044585
+      },
+      "4": {
+        "physical": true,
+        "seconds": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "ordered": false,
+        "schedules": [
+          "T2T2",
+          "T2T2",
+          "T2T2"
+        ],
+        "mae": 4.592592557271321,
+        "max_error_mm": 1.4207074046134949,
+        "max_drift_mm": 3.6391328751653242
+      },
+      "8": {
+        "physical": true,
+        "seconds": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "ordered": false,
+        "schedules": [
+          "T2T2",
+          "T2T2",
+          "T2T2"
+        ],
+        "mae": 4.592592557271321,
+        "max_error_mm": 1.2677209079265594,
+        "max_drift_mm": 3.6819475298779474
+      },
+      "12": {
+        "physical": true,
+        "seconds": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "ordered": false,
+        "schedules": [
+          "T2T2",
+          "T2T2",
+          "T2T2"
+        ],
+        "mae": 4.592592557271321,
+        "max_error_mm": 1.2563923001289368,
+        "max_drift_mm": 3.6874322365842676
+      }
+    }
+  },
+  "B6": {
+    "samples": 3920,
+    "events": 172,
+    "cuts": 0,
+    "episodes": 86,
+    "updates": [
+      {
+        "iteration": 1,
+        "gait_alignment": 0.005287737733710154,
+        "slot_alignment": 0.008010899120866175,
+        "delta": 0.008894801139831543,
+        "dot": 0.0005118544213473797,
+        "positive": 10,
+        "events": 14,
+        "successes": 7,
+        "episodes": 7
+      },
+      {
+        "iteration": 2,
+        "gait_alignment": 0.007558914350546508,
+        "slot_alignment": 0.005300619374335044,
+        "delta": 0.009418725967407227,
+        "dot": 0.0004812660627067089,
+        "positive": 12,
+        "events": 16,
+        "successes": 8,
+        "episodes": 8
+      },
+      {
+        "iteration": 3,
+        "gait_alignment": 0.007645432296793655,
+        "slot_alignment": 0.007731742731529234,
+        "delta": 0.010073184967041016,
+        "dot": 0.0006031150696799159,
+        "positive": 8,
+        "events": 16,
+        "successes": 8,
+        "episodes": 8
+      },
+      {
+        "iteration": 4,
+        "gait_alignment": 0.005218943521292825,
+        "slot_alignment": -0.0008294729959639314,
+        "delta": 0.010319292545318604,
+        "dot": 0.00021414656657725573,
+        "positive": 10,
+        "events": 14,
+        "successes": 7,
+        "episodes": 7
+      },
+      {
+        "iteration": 5,
+        "gait_alignment": -0.0009048147943638863,
+        "slot_alignment": 0.007302338745262274,
+        "delta": 0.00605618953704834,
+        "dot": 0.00025415830896236,
+        "positive": 12,
+        "events": 14,
+        "successes": 7,
+        "episodes": 7
+      },
+      {
+        "iteration": 6,
+        "gait_alignment": 0.002572993371471133,
+        "slot_alignment": 0.0026240205403997748,
+        "delta": 0.006642520427703857,
+        "dot": 0.0002172986278310418,
+        "positive": 10,
+        "events": 12,
+        "successes": 6,
+        "episodes": 6
+      },
+      {
+        "iteration": 7,
+        "gait_alignment": 0.008389020151095236,
+        "slot_alignment": 0.004364942890130651,
+        "delta": 0.008512228727340698,
+        "dot": 0.0005983992014080286,
+        "positive": 12,
+        "events": 16,
+        "successes": 8,
+        "episodes": 8
+      },
+      {
+        "iteration": 8,
+        "gait_alignment": 0.004759336601169004,
+        "slot_alignment": 0.005091321271424686,
+        "delta": 0.008575439453125,
+        "dot": 0.0003999271139036864,
+        "positive": 10,
+        "events": 12,
+        "successes": 6,
+        "episodes": 6
+      },
+      {
+        "iteration": 9,
+        "gait_alignment": 0.01294530934619786,
+        "slot_alignment": 0.011356833659351142,
+        "delta": 0.010217905044555664,
+        "dot": 0.0012067900970578194,
+        "positive": 6,
+        "events": 14,
+        "successes": 7,
+        "episodes": 7
+      },
+      {
+        "iteration": 10,
+        "gait_alignment": 0.007699916192619825,
+        "slot_alignment": 0.0023853147324317658,
+        "delta": 0.010717570781707764,
+        "dot": 0.0004522465751506388,
+        "positive": 8,
+        "events": 16,
+        "successes": 8,
+        "episodes": 8
+      },
+      {
+        "iteration": 11,
+        "gait_alignment": 0.0016852401811659453,
+        "slot_alignment": 0.004014238760162964,
+        "delta": 0.007332265377044678,
+        "dot": 0.0002605613844934851,
+        "positive": 11,
+        "events": 16,
+        "successes": 8,
+        "episodes": 8
+      },
+      {
+        "iteration": 12,
+        "gait_alignment": 0.013921084102191082,
+        "slot_alignment": 0.003589930600403101,
+        "delta": 0.009924590587615967,
+        "dot": 0.0005122062866576016,
+        "positive": 6,
+        "events": 12,
+        "successes": 6,
+        "episodes": 6
+      }
+    ],
+    "evaluation": {
+      "1": {
+        "physical": true,
+        "seconds": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "ordered": false,
+        "schedules": [
+          "T2T2",
+          "T2T2",
+          "T2T2"
+        ],
+        "mae": 4.592592557271321,
+        "max_error_mm": 1.350560188293457,
+        "max_drift_mm": 3.6738531609901877
+      },
+      "4": {
+        "physical": true,
+        "seconds": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "ordered": false,
+        "schedules": [
+          "T2T2",
+          "T2T2",
+          "T2T2"
+        ],
+        "mae": 4.592592557271321,
+        "max_error_mm": 1.2907171249389648,
+        "max_drift_mm": 3.6795991625359763
+      },
+      "8": {
+        "physical": true,
+        "seconds": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "ordered": false,
+        "schedules": [
+          "T2T2",
+          "T2T2",
+          "T2T2"
+        ],
+        "mae": 4.592592557271321,
+        "max_error_mm": 1.240530014038086,
+        "max_drift_mm": 3.708238403478124
+      },
+      "12": {
+        "physical": true,
+        "seconds": [
+          6.25,
+          6.25,
+          6.25
+        ],
+        "ordered": false,
+        "schedules": [
+          "T1T1",
+          "T1T1",
+          "T1T1"
+        ],
+        "mae": 4.342592557271321,
+        "max_error_mm": 0.45088768005371094,
+        "max_drift_mm": 3.1624497539633833
+      }
+    }
+  }
+}
