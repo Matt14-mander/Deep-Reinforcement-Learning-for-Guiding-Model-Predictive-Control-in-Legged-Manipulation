@@ -1,0 +1,1934 @@
+{
+  "n": 36,
+  "peak_drift_mm": 5.170707699972067,
+  "peak_error_mm": 1.3959789276123047,
+  "min_stable": 50,
+  "min_load_N": 36.53670883178711,
+  "alignment": [
+    {
+      "group": "weak_B1",
+      "iteration": 1,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 1,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 1,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 1,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 1,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 1,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 4,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 4,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 4,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 4,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 4,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 4,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 8,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 8,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 8,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 8,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 8,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 8,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 12,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 12,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 12,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 12,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 12,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B1",
+      "iteration": 12,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 1,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 1,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 1,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 1,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 1,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 1,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 4,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 4,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 4,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 4,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 4,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 4,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 8,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 8,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 8,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 8,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 8,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 8,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 12,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 12,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 12,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 12,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 12,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B2",
+      "iteration": 12,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 1,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 1,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 1,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 1,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 1,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 1,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 4,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 4,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 4,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 4,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 4,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 4,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 8,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 8,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 8,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 8,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 8,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 8,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 12,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 12,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 12,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 12,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 12,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B3",
+      "iteration": 12,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 1,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 1,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 1,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 1,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 1,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 1,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 4,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 4,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 4,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 4,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 4,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 4,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 8,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 8,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 8,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 8,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 8,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 8,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 12,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 12,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 12,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 12,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 12,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "weak_B4",
+      "iteration": 12,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 1,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 1,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 1,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 1,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 1,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 1,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 4,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 4,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 4,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 4,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 4,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 4,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 8,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 8,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 8,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 8,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 8,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 8,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 12,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 12,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 12,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 12,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 12,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B1",
+      "iteration": 12,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 1,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 1,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 1,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 1,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 1,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 1,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 4,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 4,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 4,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 4,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 4,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 4,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 8,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 8,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 8,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 8,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 8,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 8,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 12,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 12,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 12,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 12,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 12,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B2",
+      "iteration": 12,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 1,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 1,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 1,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 1,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 1,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 1,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 4,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 4,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 4,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 4,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 4,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 4,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 8,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 8,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 8,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 8,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 8,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 8,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 12,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 12,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 12,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 2,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 12,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 12,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 0,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B3",
+      "iteration": 12,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 1,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 1,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 1,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 1,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 1,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 1,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 4,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 4,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 4,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 4,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 4,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 5,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 4,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 8,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 8,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 8,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 8,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 8,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 8,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 12,
+      "event": 1,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 12,
+      "event": 1,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 12,
+      "event": 1,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 12,
+      "event": 2,
+      "target": 15.333333333333334,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 12,
+      "event": 2,
+      "target": 10.0,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    },
+    {
+      "group": "zero_B4",
+      "iteration": 12,
+      "event": 2,
+      "target": 6.444444444444445,
+      "n": 6,
+      "step": 6,
+      "cycle": 6,
+      "mc": 6
+    }
+  ],
+  "historical": {
+    "completed_events": 1016,
+    "unfinished_events": 35,
+    "split": 361
+  }
+}
