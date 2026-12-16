@@ -1,0 +1,158 @@
+{
+  "original": {
+    "parameters": 4167,
+    "test": [
+      {
+        "step": 0,
+        "gait": 30,
+        "slot": 0,
+        "joint": 0,
+        "episodes": 0
+      },
+      {
+        "step": 12,
+        "gait": 56,
+        "slot": 40,
+        "joint": 38,
+        "episodes": 18
+      },
+      {
+        "step": 48,
+        "gait": 60,
+        "slot": 50,
+        "joint": 50,
+        "episodes": 20
+      },
+      {
+        "step": 100,
+        "gait": 60,
+        "slot": 50,
+        "joint": 50,
+        "episodes": 20
+      },
+      {
+        "step": 200,
+        "gait": 60,
+        "slot": 50,
+        "joint": 50,
+        "episodes": 20
+      },
+      {
+        "step": 400,
+        "gait": 60,
+        "slot": 60,
+        "joint": 60,
+        "episodes": 30
+      },
+      {
+        "step": 800,
+        "gait": 60,
+        "slot": 60,
+        "joint": 60,
+        "episodes": 30
+      },
+      {
+        "step": 1000,
+        "gait": 60,
+        "slot": 60,
+        "joint": 60,
+        "episodes": 30
+      }
+    ],
+    "closed_exact": 9,
+    "physical": 9,
+    "peak_error": 1.835622787475586,
+    "peak_drift": 5.365557572924679,
+    "time_mae": 0.37037037037037024,
+    "seconds": [
+      16.0,
+      9.75,
+      6.25,
+      16.0,
+      9.75,
+      6.25,
+      16.0,
+      9.75,
+      6.25
+    ],
+    "probe": 90
+  },
+  "encoded": {
+    "parameters": 4127,
+    "test": [
+      {
+        "step": 0,
+        "gait": 30,
+        "slot": 0,
+        "joint": 0,
+        "episodes": 0
+      },
+      {
+        "step": 12,
+        "gait": 50,
+        "slot": 40,
+        "joint": 40,
+        "episodes": 20
+      },
+      {
+        "step": 48,
+        "gait": 60,
+        "slot": 50,
+        "joint": 50,
+        "episodes": 20
+      },
+      {
+        "step": 100,
+        "gait": 60,
+        "slot": 50,
+        "joint": 50,
+        "episodes": 20
+      },
+      {
+        "step": 200,
+        "gait": 60,
+        "slot": 60,
+        "joint": 60,
+        "episodes": 30
+      },
+      {
+        "step": 400,
+        "gait": 60,
+        "slot": 60,
+        "joint": 60,
+        "episodes": 30
+      },
+      {
+        "step": 800,
+        "gait": 60,
+        "slot": 60,
+        "joint": 60,
+        "episodes": 30
+      },
+      {
+        "step": 1000,
+        "gait": 60,
+        "slot": 60,
+        "joint": 60,
+        "episodes": 30
+      }
+    ],
+    "closed_exact": 9,
+    "physical": 9,
+    "peak_error": 1.8316888809204102,
+    "peak_drift": 5.365633725127864,
+    "time_mae": 0.37037037037037024,
+    "seconds": [
+      16.0,
+      9.75,
+      6.25,
+      16.0,
+      9.75,
+      6.25,
+      16.0,
+      9.75,
+      6.25
+    ],
+    "probe": 90
+  }
+}
