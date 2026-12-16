@@ -17,10 +17,31 @@ def run(args):
     from RL_Bezier_MPC.envs import Go2AugMPCEnv, Go2AugMPCEnvCfg
     from RL_Bezier_MPC.envs.go2_feedback import generalized_advantage
 
-    arms = ("B4", "B5", "B6")
+    from go2_finetune import ARMS, policy, gate
+
+    ft = args.finetune
+    arms = ARMS if ft else ("B4", "B5", "B6")
+    count = 3 * len(arms)
+    resume = ft and args.evaluate is None and args.updates == 12
+    if not ft and args.evaluate == 0:
+        raise ValueError("Use --finetune for round zero")
     path = args.output
-    if args.evaluate is None:
+    if resume:
+        gate(path)
+        if (path / "update_2.json").exists():
+            raise ValueError("Continuation already exists")
+    elif args.evaluate is None and not ft or ft and args.evaluate == 0:
         path.mkdir(parents=True, exist_ok=False)
+
+    if ft and args.evaluate is None and not resume:
+        if (path / "update_1.json").exists():
+            raise ValueError("First update already exists")
+        from go2_finetune import assess
+        import json
+
+        baseline = assess(json.loads((path / "eval_0.json").read_text()))
+        if not all(e["physical"] and e["exact"] for e in baseline[6:]):
+            raise ValueError("Invalid BC baseline")
 
     class Env(Go2AugMPCEnv):
         evaluating = False
@@ -48,7 +69,7 @@ def run(args):
     cfg = Go2AugMPCEnvCfg()
     cfg.seed = 37
     cfg.sim.device = args.device
-    cfg.scene.num_envs = 9
+    cfg.scene.num_envs = count
     cfg.timed_task = True
     cfg.reward_mode = "timed"
     cfg.completion_times_s = TIMES
@@ -60,8 +81,22 @@ def run(args):
         models = [Policy("zero").to(dev) for _ in arms]
         for m in models[1:]:
             m.load_state_dict(models[0].state_dict())
+        if ft:
+            models = [policy(a).to(dev) for a in arms]
         opts = [torch.optim.Adam(m.parameters(), lr=3e-4) for m in models]
         req = Events(models, dev, 37)
+        if resume:
+            for i, arm in enumerate(arms):
+                state = torch.load(
+                    path / f"{arm}_01.pt", weights_only=True, map_location=dev
+                )
+                if state["arm"] != arm or state["iteration"] != 1:
+                    raise ValueError("Bad resume checkpoint")
+                models[i].load_state_dict(state["policy"])
+                opts[i].load_state_dict(state["optimizer"])
+                for stream, rng in zip(req.streams[i], state["rng"]):
+                    stream.set_state(rng.cpu())
+            env.ledger.episode.copy_(state["episodes"])
         if args.evaluate is None:
             obs = env.reset(seed=37)[0]["policy"]
         previous = None
@@ -83,7 +118,7 @@ def run(args):
             active = z[:, 4].bool()
             if not torch.equal(
                 active, (tr["applied_cycle_request"] == ids).all(1)
-            ) or not torch.equal(ids[:, 0], torch.arange(9, device=dev)):
+            ) or not torch.equal(ids[:, 0], torch.arange(count, device=dev)):
                 raise ValueError("Wrong executed event")
             torch.testing.assert_close(
                 tr["actions"][active, :3],
@@ -132,11 +167,13 @@ def run(args):
                 ended,
             )
 
-        for it in range(1, args.updates + 1 if args.evaluate is None else 1):
+        for it in range(
+            2 if resume else 1, args.updates + 1 if args.evaluate is None else 1
+        ):
             start = time.monotonic()
             rows = []
             episodes = []
-            closed = torch.zeros(9, dtype=torch.bool, device=dev)
+            closed = torch.zeros(count, dtype=torch.bool, device=dev)
             for k in range(160):
                 obs, batch, ended = step(obs, False)
                 d, t, ids = batch[3], batch[4], batch[6]
@@ -149,8 +186,9 @@ def run(args):
                 rows.append(batch[:-1] + [mask, batch[-1]])
                 episodes.extend(e for e in ended if mask[e["row"]])
                 if k >= 79:
-                    closed[:6] = True
-                    closed[6:] |= (d | t)[6:]
+                    closed |= d | t
+                    if not ft:
+                        closed[:6] = True
                 if k % 16 == 0:
                     print("sampling", it, k, len(episodes), flush=True)
                 if closed.all():
@@ -163,7 +201,7 @@ def run(args):
                     if a.is_floating_point() and not torch.isfinite(a).all():
                         raise RuntimeError("Nonfinite rollout")
                 save_checkpoint(path / "gate_batch.pt", [u.cpu() for u in data])
-                for j in (3, 6):
+                for j in (3,) if ft else (3, 6):
                     torch.testing.assert_close(
                         data[1][:80, :3], data[1][:80, j : j + 3]
                     )
@@ -179,15 +217,17 @@ def run(args):
                         iteration=it,
                         policy=m.state_dict(),
                         optimizer=opt.state_dict(),
+                        rng=[g.get_state() for g in req.streams[j]],
+                        episodes=env.ledger.episode.clone(),
                     ),
                 )
                 state = torch.load(ck, weights_only=True, map_location=dev)
-                clone = Policy().to(dev)
+                clone = (policy(arm) if ft else Policy()).to(dev)
                 clone.load_state_dict(state["policy"])
                 torch.testing.assert_close(clone.actor(obs), m.actor(obs))
                 opt.load_state_dict(state["optimizer"])
             if it == 1 and (
-                stats[2]["cut_events"]
+                any(s["cut_events"] for s in (stats if ft else stats[2:]))
                 or any(
                     not e["success"]
                     or e["timeout"]
@@ -228,6 +268,9 @@ def run(args):
         env.evaluating = True
         for it in [args.evaluate]:
             for arm, m in zip(arms, models):
+                if it == 0:
+                    m.eval()
+                    continue
                 state = torch.load(
                     path / f"{arm}_{it:02d}.pt", weights_only=True, map_location=dev
                 )
@@ -242,10 +285,10 @@ def run(args):
                 initial, initial[:1].expand_as(initial), atol=2e-6, rtol=0
             )
             torch.testing.assert_close(
-                obs[:, 1] * 10, torch.tensor(TIMES, device=dev).repeat(3)
+                obs[:, 1] * 10, torch.tensor(TIMES, device=dev).repeat(len(arms))
             )
             results = {}
-            actions = [[] for _ in range(9)]
+            actions = [[] for _ in range(count)]
             for k in range(80):
                 obs, batch, ended = step(obs, True)
                 for i in batch[1][:, 4].nonzero().flatten().tolist():
@@ -255,11 +298,14 @@ def run(args):
                     i = e["row"]
                     if i not in results:
                         results[i] = dict(**e, arm=arms[i // 3], actions=actions[i])
-                if len(results) == 9:
+                if len(results) == count:
                     break
-            save_json(path / f"eval_{it}.json", [results[i] for i in range(9)])
+            save_json(path / f"eval_{it}.json", [results[i] for i in range(count)])
             print(
-                "evaluated", it, [results[i]["elapsed"] for i in range(9)], flush=True
+                "evaluated",
+                it,
+                [results[i]["elapsed"] for i in range(count)],
+                flush=True,
             )
         print("COMPLETE", flush=True)
     finally:
@@ -270,7 +316,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--updates", type=int, choices=(1, 12), default=1)
-    p.add_argument("--evaluate", type=int, choices=(1, 4, 8, 12))
+    p.add_argument("--evaluate", type=int, choices=(0, 1, 4, 8, 12))
+    p.add_argument("--finetune", action="store_true")
     AppLauncher.add_app_launcher_args(p)
     args = p.parse_args()
     app = AppLauncher(args).app

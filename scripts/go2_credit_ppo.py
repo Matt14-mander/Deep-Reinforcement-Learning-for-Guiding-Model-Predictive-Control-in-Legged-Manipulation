@@ -117,7 +117,7 @@ def update(m, opt, arm, batch, gae, first):
                     w[:n, j : j + 1].cpu()
                     for w in (ids, d, t, z[:, :, 4].bool(), r, v, vb, targets)
                 ],
-                arm == "B6",
+                arm in ("B6", "B7", "B8", "B9"),
             )
             cycle[:n, j] = a[:, 0].to(x.device)
             for e in rec:
@@ -137,7 +137,8 @@ def update(m, opt, arm, batch, gae, first):
         ca = step if arm == "B4" else (cycle - adv.mean()) / scale
         if not torch.isfinite(ca[active]).all() or ca[active].std() < 1e-6:
             raise ValueError("Degenerate advantage")
-        oldparams = m.actor[-1].weight[:5].clone()
+        head = m.actor.head if hasattr(m.actor, "head") else m.actor[-1]
+        oldparams = head.weight[:5].clone()
 
     def surrogate(ratio, a):
         return torch.minimum(ratio * a, ratio.clamp(0.8, 1.2) * a)
@@ -155,7 +156,7 @@ def update(m, opt, arm, batch, gae, first):
         opt.zero_grad()
         loss.backward()
         if not epoch:
-            grad = m.actor[-1].weight.grad[:5].clone()
+            grad = head.weight.grad[:5].clone()
             # Analytical categorical score, only applied events may contribute.
             expected = []
             for offset, size, idx in [(0, 2, 0), (2, 3, 1)]:
@@ -167,13 +168,13 @@ def update(m, opt, arm, batch, gae, first):
                     ).mean(0)
                 )
             torch.testing.assert_close(
-                m.actor[-1].bias.grad[:5], torch.cat(expected), atol=2e-6, rtol=1e-4
+                head.bias.grad[:5], torch.cat(expected), atol=2e-6, rtol=1e-4
             )
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0, error_if_nonfinite=True)
         opt.step()
     with torch.no_grad():
         after = probs(m, x)
-        direction = float(((oldparams - m.actor[-1].weight[:5]) * grad).sum())
+        direction = float(((oldparams - head.weight[:5]) * grad).sum())
         change = float((after - before)[active].abs().max())
         if (
             not torch.isfinite(after).all()
