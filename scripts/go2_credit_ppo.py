@@ -117,7 +117,7 @@ def update(m, opt, arm, batch, gae, first):
                     w[:n, j : j + 1].cpu()
                     for w in (ids, d, t, z[:, :, 4].bool(), r, v, vb, targets)
                 ],
-                arm in ("B6", "B7", "B8", "B9"),
+                arm in ("B6", "B7", "B8", "B9", "B10", "B11", "B12"),
             )
             cycle[:n, j] = a[:, 0].to(x.device)
             for e in rec:
@@ -152,7 +152,14 @@ def update(m, opt, arm, batch, gae, first):
                 surrogate((lr - oldr).exp(), step)
                 + active * surrogate((lc - oldc).exp(), ca)
             ).mean()
-        loss = actor + 0.25 * (m.value(x) - ret).square().mean()
+        reg = m.regularizer(x[active]) if hasattr(m, "regularizer") else x.new_zeros(())
+        if not epoch:
+            reg_grad = (
+                torch.autograd.grad(reg, head.bias, retain_graph=True)[0][:5]
+                if reg.requires_grad
+                else x.new_zeros(5)
+            )
+        loss = actor + reg + 0.25 * (m.value(x) - ret).square().mean()
         opt.zero_grad()
         loss.backward()
         if not epoch:
@@ -168,7 +175,10 @@ def update(m, opt, arm, batch, gae, first):
                     ).mean(0)
                 )
             torch.testing.assert_close(
-                head.bias.grad[:5], torch.cat(expected), atol=2e-6, rtol=1e-4
+                head.bias.grad[:5],
+                torch.cat(expected) / getattr(m, "temperature", 1.0) + reg_grad,
+                atol=2e-6,
+                rtol=1e-4,
             )
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0, error_if_nonfinite=True)
         opt.step()
@@ -199,6 +209,8 @@ def update(m, opt, arm, batch, gae, first):
             loss=float(loss),
             descent_dot=direction,
             probability_delta=change,
+            regularizer=float(reg),
+            temperature=getattr(m, "temperature", 1.0),
             episodes=int(((d | t) & valid).sum()),
             cut_events=sum(e["cut"] for e in records),
         )

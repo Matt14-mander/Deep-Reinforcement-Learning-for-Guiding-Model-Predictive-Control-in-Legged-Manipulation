@@ -19,7 +19,14 @@ def run(args):
 
     from go2_finetune import ARMS, policy, gate
 
-    ft = args.finetune
+    ft = args.finetune or args.explore
+    if args.explore:
+        from go2_explore import ARMS, policy, NOVEL
+    if args.novel:
+        if not args.explore or args.evaluate not in (0, 12):
+            raise ValueError("Novel commands are evaluation only")
+        TIMES = NOVEL
+    prefix = "novel_" if args.novel else ""
     arms = ARMS if ft else ("B4", "B5", "B6")
     count = 3 * len(arms)
     resume = ft and args.evaluate is None and args.updates == 12
@@ -27,10 +34,12 @@ def run(args):
         raise ValueError("Use --finetune for round zero")
     path = args.output
     if resume:
-        gate(path)
+        gate(path, arms)
         if (path / "update_2.json").exists():
             raise ValueError("Continuation already exists")
-    elif args.evaluate is None and not ft or ft and args.evaluate == 0:
+    elif not args.novel and (
+        (args.evaluate is None and not ft) or (ft and args.evaluate == 0)
+    ):
         path.mkdir(parents=True, exist_ok=False)
 
     if ft and args.evaluate is None and not resume:
@@ -39,8 +48,10 @@ def run(args):
         from go2_finetune import assess
         import json
 
-        baseline = assess(json.loads((path / "eval_0.json").read_text()))
-        if not all(e["physical"] and e["exact"] for e in baseline[6:]):
+        baseline = assess(json.loads((path / "eval_0.json").read_text()), arms)
+        if not all(
+            e["physical"] and e["exact"] for e in baseline[0 if args.explore else 6 :]
+        ):
             raise ValueError("Invalid BC baseline")
 
     class Env(Go2AugMPCEnv):
@@ -201,7 +212,7 @@ def run(args):
                     if a.is_floating_point() and not torch.isfinite(a).all():
                         raise RuntimeError("Nonfinite rollout")
                 save_checkpoint(path / "gate_batch.pt", [u.cpu() for u in data])
-                for j in (3,) if ft else (3, 6):
+                for j in () if args.explore else ((3,) if ft else (3, 6)):
                     torch.testing.assert_close(
                         data[1][:80, :3], data[1][:80, j : j + 3]
                     )
@@ -280,7 +291,7 @@ def run(args):
                 m.eval()
             obs = env.reset(seed=37)[0]["policy"]
             initial = env._state().clone()
-            save_json(path / f"initial_{it}.json", initial.tolist())
+            save_json(path / f"{prefix}initial_{it}.json", initial.tolist())
             torch.testing.assert_close(
                 initial, initial[:1].expand_as(initial), atol=2e-6, rtol=0
             )
@@ -300,7 +311,9 @@ def run(args):
                         results[i] = dict(**e, arm=arms[i // 3], actions=actions[i])
                 if len(results) == count:
                     break
-            save_json(path / f"eval_{it}.json", [results[i] for i in range(count)])
+            save_json(
+                path / f"{prefix}eval_{it}.json", [results[i] for i in range(count)]
+            )
             print(
                 "evaluated",
                 it,
@@ -317,7 +330,10 @@ if __name__ == "__main__":
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--updates", type=int, choices=(1, 12), default=1)
     p.add_argument("--evaluate", type=int, choices=(0, 1, 4, 8, 12))
-    p.add_argument("--finetune", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--finetune", action="store_true")
+    mode.add_argument("--explore", action="store_true")
+    p.add_argument("--novel", action="store_true")
     AppLauncher.add_app_launcher_args(p)
     args = p.parse_args()
     app = AppLauncher(args).app

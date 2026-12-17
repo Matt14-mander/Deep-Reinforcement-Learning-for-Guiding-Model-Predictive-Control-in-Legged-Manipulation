@@ -27,7 +27,7 @@ def policy(arm):
         return m
 
 
-def assess(rows):
+def assess(rows, arms=ARMS, times=TIMES):
     if len(rows) != 12:
         raise ValueError("Missing trial")
     out = []
@@ -35,8 +35,8 @@ def assess(rows):
         seq, slot = RULE[i % 3]
         if (
             e["row"] != i
-            or e["arm"] != ARMS[i // 3]
-            or abs(e["target"] - TIMES[i % 3]) > 1e-5
+            or e["arm"] != arms[i // 3]
+            or abs(e["target"] - times[i % 3]) > 1e-5
         ):
             raise ValueError("Wrong trial")
         expected = [[int(g == "T"), slot] for g in seq]
@@ -58,7 +58,7 @@ def assess(rows):
     return out
 
 
-def gate(path):
+def gate(path, arms=ARMS):
     read = lambda name: json.loads((path / name).read_text())
     ref = torch.tensor(read("initial_0.json"), dtype=torch.float64)
     torch.testing.assert_close(
@@ -68,11 +68,14 @@ def gate(path):
         rtol=0,
     )
     for it in [0, 1]:
-        rows = assess(read(f"eval_{it}.json"))
-        if not all(e["physical"] and (i < 6 or e["exact"]) for i, e in enumerate(rows)):
+        rows = assess(read(f"eval_{it}.json"), arms)
+        if not all(
+            e["physical"] and ((arms == ARMS and i < 6) or e["exact"])
+            for i, e in enumerate(rows)
+        ):
             raise ValueError("Deterministic retention gate rejected")
     u = read("update_1.json")
-    if [s["arm"] for s in u["stats"]] != list(ARMS) or not all(
+    if [s["arm"] for s in u["stats"]] != list(arms) or not all(
         s["cut_events"] == 0 and s["descent_dot"] > 0 and s["probability_delta"] > 1e-7
         for s in u["stats"]
     ):
